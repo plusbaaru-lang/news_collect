@@ -131,6 +131,10 @@ class TopicHistoryStore:
             {"date": on.isoformat(), "title": title, "category": category, "doc_path": doc_path}
         )
 
+    def remove_by_path(self, doc_path: str) -> None:
+        """資料を作り直すときに、古い履歴を取り除く。"""
+        self.topics = [t for t in self.topics if t.get("doc_path") != doc_path]
+
     def save(self) -> None:
         write_json_atomic(self.path, {"version": self.VERSION, "topics": self.topics})
 

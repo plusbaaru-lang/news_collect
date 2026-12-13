@@ -19,6 +19,7 @@ dependencies = [
     "pydantic>=2.6",     # データ型の定義と検証
     "google-genai>=1.0", # Gemini API 公式 SDK
     "python-dotenv>=1.0", # ローカル実行時に .env を読み込む
+    "trafilatura>=2.0",  # Web ページから本文を抽出
 ]
 
 [project.optional-dependencies]

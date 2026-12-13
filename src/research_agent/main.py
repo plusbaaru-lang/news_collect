@@ -3,7 +3,8 @@
 使い方（`python -m research_agent <コマンド>`）:
     collect                  情報源から収集し、既読記録と当日の実行ログを保存
     analyze                  当日の候補記事を AI で選別し、結果を実行ログに保存
-    run                      collect → analyze を続けて実行（日次処理用）
+    research                 選定テーマの解説資料（docs/<カテゴリ>/）と日次レポートを作成
+    run                      collect → analyze → research を続けて実行（日次処理用）
 
 共通オプション:
     -v / --verbose           詳細ログを表示
@@ -23,12 +24,21 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
+from research_agent.analyzer.researcher import mock_research_responder
 from research_agent.analyzer.scorer import mock_scoring_responder
 from research_agent.config import PROJECT_ROOT, ConfigError
+from research_agent.generator.digest import mock_digest_responder
 from research_agent.llm import LLMClient, LLMError, create_llm_client
 from research_agent.llm.mock import MockLLMClient
-from research_agent.models import Article, LLMScoringResponse
-from research_agent.pipeline import AppContext, load_candidates, run_analyze, run_collect
+from research_agent.models import Article, LLMDigest, LLMResearchDocument, LLMScoringResponse
+from research_agent.pipeline import (
+    AppContext,
+    load_analysis,
+    load_candidates,
+    run_analyze,
+    run_collect,
+    run_research,
+)
 from research_agent.prompts import PromptError
 from research_agent.storage.state import StateFileError
 
@@ -51,10 +61,16 @@ def setup_logging(verbose: bool) -> None:
         logging.getLogger(name).setLevel(logging.WARNING)
 
 
-def _make_llm(ctx: AppContext, use_mock: bool, candidates: list[Article]) -> LLMClient:
+def _make_llm(ctx: AppContext, use_mock: bool, candidates: list[Article] | None = None) -> LLMClient:
     if use_mock:
         logger.info("モック LLM を使用します（API は呼び出しません）")
-        return MockLLMClient({LLMScoringResponse: mock_scoring_responder(candidates)})
+        return MockLLMClient(
+            {
+                LLMScoringResponse: mock_scoring_responder(candidates or []),
+                LLMResearchDocument: mock_research_responder(),
+                LLMDigest: mock_digest_responder(),
+            }
+        )
     return create_llm_client(ctx.settings.llm)
 
 
@@ -74,18 +90,31 @@ def cmd_analyze(ctx: AppContext, args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_research(ctx: AppContext, args: argparse.Namespace) -> int:
+    day = args.date or datetime.now(timezone.utc).date()
+    analysis, _ = load_analysis(ctx, day)
+    llm = _make_llm(ctx, args.mock)
+    failures = run_research(ctx, llm, analysis, day, dry_run=args.dry_run, force=args.force)
+    return 3 if failures else 0
+
+
 def cmd_run(ctx: AppContext, args: argparse.Namespace) -> int:
     now = datetime.now(timezone.utc)
+    day = now.date()
     result, candidates = run_collect(ctx, now, args.dry_run)
     code = _collect_exit_code(result.sources_total, len(result.errors))
     if code:
         return code
     # 当日の候補すべて（同日の過去実行分を含む）を選別対象にする。dry-run では今回分のみ
     if not args.dry_run:
-        candidates = load_candidates(ctx, now.date())
+        candidates = load_candidates(ctx, day)
+    # 選別・深掘りで同じ LLM クライアントを使い、利用上限を実行全体で共有する
     llm = _make_llm(ctx, args.mock, candidates)
-    run_analyze(ctx, llm, candidates, now.date(), args.dry_run)
-    return 0
+    analysis = run_analyze(ctx, llm, candidates, day, args.dry_run)
+    if analysis is None:
+        return 0
+    failures = run_research(ctx, llm, analysis, day, dry_run=args.dry_run)
+    return 3 if failures else 0
 
 
 def _collect_exit_code(total: int, errors: int) -> int:
@@ -117,7 +146,14 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dry-run", action="store_true", help="結果を保存しない")
     p.set_defaults(func=cmd_analyze)
 
-    p = sub.add_parser("run", help="収集 → 選別 を続けて実行する")
+    p = sub.add_parser("research", help="選定テーマの解説資料と日次レポートを作成する")
+    p.add_argument("--date", type=date.fromisoformat, help="対象日（YYYY-MM-DD）。既定は今日（UTC）")
+    p.add_argument("--mock", action="store_true", help="AI の代わりにモックを使う")
+    p.add_argument("--dry-run", action="store_true", help="資料を保存しない")
+    p.add_argument("--force", action="store_true", help="作成済みのテーマも作り直す")
+    p.set_defaults(func=cmd_research)
+
+    p = sub.add_parser("run", help="収集 → 選別 → 深掘り・レポート作成 を続けて実行する")
     p.add_argument("--mock", action="store_true", help="AI の代わりにモックを使う")
     p.add_argument("--dry-run", action="store_true", help="ファイルを更新しない")
     p.set_defaults(func=cmd_run)

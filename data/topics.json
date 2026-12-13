@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "topics": [
+    {
+      "date": "2026-12-13",
+      "title": "Rust製推論エンジン Infire のアーキテクチャと設計知見",
+      "category": "infrastructure",
+      "doc_path": "docs/infrastructure/2026-12-13-infire-architecture-and-design.md"
+    },
+    {
+      "date": "2026-12-13",
+      "title": "AIエージェントの信頼性向上：ガードレール構築とマルチステージ監視",
+      "category": "ai",
+      "doc_path": "docs/ai/2026-12-13-ai-agent-reliability-guardrails-otel.md"
+    }
+  ]
+}

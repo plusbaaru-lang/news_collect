@@ -23,7 +23,7 @@ logger = logging.getLogger(__name__)
 T = TypeVar("T", bound=BaseModel)
 
 # 用途（役割）。実際のモデル名は settings.yaml の llm.models で対応付ける
-ModelRole = Literal["analysis", "research"]
+ModelRole = Literal["analysis", "research", "digest"]
 
 
 class LLMError(Exception):

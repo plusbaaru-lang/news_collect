@@ -59,7 +59,16 @@ class LLMModels(BaseModel):
     """用途（役割）ごとのモデル名。コード側は役割名だけを指定する。"""
 
     analysis: str = "gemini-3.5-flash-lite"   # 第1段階: 記事の選別
-    research: str = "gemini-3.5-flash-lite"   # 第2段階: 技術的な深掘り（Phase 3）
+    research: str = "gemini-3.5-flash-lite"   # 第2段階: 技術的な深掘り
+    digest: str = "gemini-3.5-flash-lite"     # 日次レポート
+
+
+class ThinkingLevels(BaseModel):
+    """役割ごとの推論の深さ（minimal / low / medium / high）。None で指定なし。"""
+
+    analysis: str | None = "low"
+    research: str | None = "medium"
+    digest: str | None = "low"
 
 
 class LLMSettings(BaseModel):
@@ -67,8 +76,8 @@ class LLMSettings(BaseModel):
     api_key_env: str = "GEMINI_API_KEY"       # API キーを読む環境変数名（キー自体は書かない）
     models: LLMModels = Field(default_factory=LLMModels)
     temperature: float = 0.2
-    thinking_level: str | None = "low"        # 推論の深さ。低いほど安く速い
-    max_output_tokens: int = 16384
+    thinking_level: ThinkingLevels = Field(default_factory=ThinkingLevels)
+    max_output_tokens: int = 32768
     timeout_sec: float = 180
     max_retries: int = 3
     # 費用の暴走を防ぐ上限（1 回の実行あたり）
@@ -92,6 +101,21 @@ class AnalysisSettings(BaseModel):
     weights: ScoreWeights = Field(default_factory=ScoreWeights)
 
 
+class ResearchSettings(BaseModel):
+    max_chars_per_page: int = 12000     # 1 ページから AI に渡す本文の最大文字数
+    max_page_bytes: int = 3_000_000     # これより大きいページは取得しない
+    max_related_articles: int = 2       # 選別で同じテーマとされた関連記事を何件読むか
+    max_extra_pages: int = 3            # 本文中のリンクから追加で読む公式ページ数
+    request_interval_sec: float = 1.0   # 同じサイトへの連続アクセスの間隔（相手への配慮）
+    # 追加調査でリンクをたどってよいドメイン（サブドメインを含む）。中心記事のドメインは自動で許可
+    official_domains: list[str] = Field(default_factory=list)
+
+
+class DigestSettings(BaseModel):
+    min_article_score: float = 3.8      # この総合点以上の記事がなく、テーマもない日はレポートを作らない
+    max_articles: int = 20              # レポート作成時に AI に渡す上位記事数
+
+
 class Settings(BaseModel):
     """settings.yaml 全体。項目が省略されていても既定値で動くようにしている。"""
 
@@ -100,6 +124,8 @@ class Settings(BaseModel):
     storage: StorageSettings = Field(default_factory=StorageSettings)
     llm: LLMSettings = Field(default_factory=LLMSettings)
     analysis: AnalysisSettings = Field(default_factory=AnalysisSettings)
+    research: ResearchSettings = Field(default_factory=ResearchSettings)
+    digest: DigestSettings = Field(default_factory=DigestSettings)
 
 
 # ---------------------------------------------------------------------------
@@ -205,3 +231,95 @@ class AnalysisResult(BaseModel):
     scored: list[ScoredArticle]
     selected_topics: list[SelectedTopic]
     usage: LLMUsageSummary
+
+
+# ---------------------------------------------------------------------------
+# 第2段階（深掘り）
+# ---------------------------------------------------------------------------
+class ResearchSource(BaseModel):
+    """深掘りで参照した情報源。参考資料の一覧はこの記録から機械的に作る（AI に URL を書かせない）。"""
+
+    id: str                                   # 本文中で引用に使う記号（S1, S2, …）
+    url: str
+    title: str
+    role: Literal["primary", "related", "reference"]  # 中心記事 / 関連記事 / 追加調査した公式ページ
+    reliability: Reliability
+    text: str = Field(default="", exclude=True)        # 本文（保存しない: 著作権への配慮）
+
+
+class LLMFact(BaseModel):
+    statement: str
+    source_ids: list[str]         # 根拠となる情報源の記号（S1 など）
+
+
+class LLMTerm(BaseModel):
+    term: str
+    description: str
+
+
+class LLMQuiz(BaseModel):
+    question: str
+    answer: str
+
+
+class LLMRelatedTech(BaseModel):
+    name: str
+    relation: str
+
+
+class LLMSection(BaseModel):
+    heading: str
+    content: str                  # Markdown
+
+
+class LLMResearchDocument(BaseModel):
+    """AI が生成する技術解説資料の中身。見た目（Markdown の体裁）はテンプレート側で決める。"""
+
+    title: str
+    slug: str                     # ファイル名用の英語の短い名前
+    one_line_summary: str         # 1. 技術の概要（一言で）
+    glossary: list[LLMTerm]       # 用語解説
+    background: str               # 2. 登場した背景・解決したい課題
+    prerequisites: list[LLMSection]  # 3. 仕組みを理解するための前提知識
+    mechanism: list[LLMSection]   # 3. 技術的な仕組み（小見出しごと）
+    architecture_mermaid: str     # 4. アーキテクチャ図（Mermaid 記法）
+    architecture_explanation: str
+    comparison: str               # 5. 従来技術との比較
+    pros: list[str]               # 6. メリット
+    cons: list[str]               #    デメリット
+    use_cases: str                # 7. 利用シーン
+    hands_on: str                 # 8. 実装例・ハンズオン
+    related_technologies: list[LLMRelatedTech]  # 9. 関連技術
+    quiz: list[LLMQuiz]           # 10. 理解度確認問題
+    verified_facts: list[LLMFact] # 情報源で確認できた事実
+    inferences: list[str]         # AI による推論・補足
+    unknowns: list[str]           # 情報源からは確認できなかった点
+    tags: list[str]
+
+
+class GeneratedDocument(BaseModel):
+    topic_title: str
+    primary_id: str
+    category: str
+    path: str                     # プロジェクトルートからの相対パス
+    sources: list[ResearchSource]
+
+
+# ---------------------------------------------------------------------------
+# 日次レポート
+# ---------------------------------------------------------------------------
+class LLMDigestItem(BaseModel):
+    index: int                    # 入力した記事の番号
+    impact: str                   # 実務への影響
+
+
+class LLMLearningItem(BaseModel):
+    name: str
+    reason: str
+
+
+class LLMDigest(BaseModel):
+    headline: str                         # 今日の総括（2〜3 文）
+    important_updates: list[LLMDigestItem]
+    new_technologies: list[LLMDigestItem]
+    learning_recommendations: list[LLMLearningItem]

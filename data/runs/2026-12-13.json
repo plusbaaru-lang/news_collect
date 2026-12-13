@@ -2672,5 +2672,101 @@
       "input_tokens": 12470,
       "output_tokens": 6601
     }
+  },
+  "research": {
+    "documents": [
+      {
+        "topic_title": "Rust製推論エンジン Infire のアーキテクチャと設計知見",
+        "primary_id": "a31a550b7fe080ec",
+        "category": "infrastructure",
+        "path": "docs/infrastructure/2026-12-13-infire-architecture-and-design.md",
+        "sources": [
+          {
+            "id": "S1",
+            "url": "https://blog.cloudflare.com/open-sourcing-infire",
+            "title": "Open-sourcing Infire: Lessons from building an inference engine in Rust",
+            "role": "primary",
+            "reliability": "official"
+          },
+          {
+            "id": "S2",
+            "url": "https://blog.cloudflare.com/cloudflares-most-efficient-ai-inference-engine",
+            "title": "How we built the most efficient inference engine for Cloudflare’s network",
+            "role": "reference",
+            "reliability": "official"
+          },
+          {
+            "id": "S3",
+            "url": "https://blog.cloudflare.com/how-cloudflare-runs-more-ai-models-on-fewer-gpus",
+            "title": "How Cloudflare runs more AI models on fewer GPUs: A technical deep-dive",
+            "role": "reference",
+            "reliability": "official"
+          },
+          {
+            "id": "S4",
+            "url": "https://blog.cloudflare.com/unweight-tensor-compression",
+            "title": "Unweight: how we compressed an LLM 22% without sacrificing quality",
+            "role": "reference",
+            "reliability": "official"
+          }
+        ]
+      },
+      {
+        "topic_title": "AIエージェントの信頼性向上：ガードレール構築とマルチステージ監視",
+        "primary_id": "f71683ed1b61445f",
+        "category": "ai",
+        "path": "docs/ai/2026-12-13-ai-agent-reliability-guardrails-otel.md",
+        "sources": [
+          {
+            "id": "S1",
+            "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
+            "title": "Designing Better Loops: How to Build Reliable Guardrails for Multi-Agent Coding",
+            "role": "primary",
+            "reliability": "official"
+          },
+          {
+            "id": "S2",
+            "url": "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry",
+            "title": "How to trace multi-stage AI agent workflows with OpenTelemetry",
+            "role": "related",
+            "reliability": "official"
+          },
+          {
+            "id": "S3",
+            "url": "https://cloud.google.com/blog/topics/ai-infrastructure/choose-the-right-topology-for-ai-agents",
+            "title": "How to choose the right architecture for your AI agents",
+            "role": "related",
+            "reliability": "official"
+          },
+          {
+            "id": "S4",
+            "url": "https://github.com/GoogleCloudLabs/swarm-coordinator",
+            "title": "GitHub - GoogleCloudLabs/swarm-coordinator: Experimental Antigravity plugin that runs parallel coding agents on a Git repository through a six-gate pipeline, with cross-model review and a live board.",
+            "role": "reference",
+            "reliability": "official"
+          },
+          {
+            "id": "S5",
+            "url": "https://github.com/GoogleCloudLabs/swarm-coordinator/tree/main/docs/technical-report",
+            "title": "swarm-coordinator/docs/technical-report at main · GoogleCloudLabs/swarm-coordinator",
+            "role": "reference",
+            "reliability": "official"
+          },
+          {
+            "id": "S6",
+            "url": "https://github.com/atlassian-labs/agentic-development-starter-kit/tree/main/examples/otel-agent-workflows",
+            "title": "agentic-development-starter-kit/examples/otel-agent-workflows at main · atlassian-labs/agentic-development-starter-kit",
+            "role": "reference",
+            "reliability": "official"
+          }
+        ]
+      }
+    ],
+    "digest": "docs/daily-reports/2026-12-13.md",
+    "usage": {
+      "calls": 3,
+      "input_tokens": 32161,
+      "output_tokens": 10489
+    }
   }
 }

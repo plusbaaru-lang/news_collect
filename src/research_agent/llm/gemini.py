@@ -31,6 +31,7 @@ class GeminiClient(LLMClient):
         return getattr(self.settings.models, role)
 
     def _generate_json(self, *, role, system, prompt, schema: type[T]) -> tuple[T, int, int]:
+        thinking_level = getattr(self.settings.thinking_level, role)
         config = types.GenerateContentConfig(
             system_instruction=system,
             temperature=self.settings.temperature,
@@ -38,9 +39,7 @@ class GeminiClient(LLMClient):
             response_mime_type="application/json",  # JSON で返すよう指定
             response_schema=schema,                 # JSON の形を指定（構造化出力）
             thinking_config=(
-                types.ThinkingConfig(thinking_level=self.settings.thinking_level)
-                if self.settings.thinking_level
-                else None
+                types.ThinkingConfig(thinking_level=thinking_level) if thinking_level else None
             ),
         )
 

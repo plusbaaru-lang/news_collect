@@ -11,18 +11,28 @@ from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
 
+from research_agent.analyzer.researcher import ResearchError, gather_sources, research_topic
 from research_agent.analyzer.scorer import analyze_articles
 from research_agent.collector.dedup import deduplicate
+from research_agent.collector.fetcher import PageFetcher
 from research_agent.collector.http import create_session
 from research_agent.collector.normalize import normalize_title
 from research_agent.collector.runner import collect_all
 from research_agent.config import load_categories, load_settings, load_sources
-from research_agent.llm.base import LLMClient
+from research_agent.generator.digest import (
+    digest_articles,
+    generate_digest,
+    render_digest,
+    should_generate,
+)
+from research_agent.generator.document import document_path, render_document
+from research_agent.llm.base import LLMBudgetExceeded, LLMClient, LLMError
 from research_agent.models import (
     AnalysisResult,
     Article,
     Category,
     CollectResult,
+    GeneratedDocument,
     Settings,
     SourceConfig,
 )
@@ -171,6 +181,141 @@ def run_analyze(
         write_json_atomic(path, log)
         logger.info("選別結果を保存しました: %s", path.relative_to(ctx.root))
     return result
+
+
+def load_analysis(ctx: AppContext, day: date) -> tuple[AnalysisResult, dict]:
+    """保存済みの選別結果と、当日の実行ログ全体を読み込む。"""
+    log = read_json(ctx.run_log_path(day), default={})
+    if "analysis" not in log:
+        raise FileNotFoundError(f"{day} の選別結果がありません。先に analyze を実行してください")
+    return AnalysisResult.model_validate(log["analysis"]), log
+
+
+# ---------------------------------------------------------------------------
+# 深掘り（第2段階）と日次レポート
+# ---------------------------------------------------------------------------
+def run_research(
+    ctx: AppContext,
+    llm: LLMClient,
+    analysis: AnalysisResult,
+    day: date,
+    *,
+    dry_run: bool,
+    force: bool = False,
+) -> int:
+    """選定テーマの解説資料と日次レポートを作る。失敗したテーマ数を返す。"""
+    settings = ctx.settings
+    docs_dir = ctx.root / "docs"
+    templates_dir = ctx.root / "templates"
+    cat_name = {c.id: c.name for c in ctx.categories}
+
+    log_path = ctx.run_log_path(day)
+    log = read_json(log_path, default={"date": day.isoformat()})
+    previous = log.get("research", {}).get("documents", [])
+    documents = [GeneratedDocument.model_validate(d) for d in previous]
+    done_ids = set() if force else {d.primary_id for d in documents}
+
+    fetcher = PageFetcher(
+        create_session(settings.collector.user_agent),
+        user_agent=settings.collector.user_agent,
+        timeout=settings.collector.request_timeout_sec,
+        max_bytes=settings.research.max_page_bytes,
+        max_chars=settings.research.max_chars_per_page,
+        interval_sec=settings.research.request_interval_sec,
+    )
+    history = TopicHistoryStore(ctx.data_dir / "topics.json")
+    failures = 0
+
+    for topic in analysis.selected_topics:
+        if topic.primary.id in done_ids:
+            logger.info("テーマ「%s」は作成済みのためスキップします（--force で再作成）", topic.title)
+            continue
+        try:
+            logger.info("テーマ「%s」の情報源を収集します", topic.title)
+            sources = gather_sources(topic, fetcher, settings.research)
+            logger.info("AI による解説資料の作成を開始します（情報源 %d 件）", len(sources))
+            category = cat_name.get(topic.category, topic.category)
+            doc = research_topic(llm, ctx.prompts_dir, topic, sources, category)
+            markdown = render_document(
+                templates_dir, doc, topic, sources, category, llm.model_name("research"), day
+            )
+        except LLMBudgetExceeded:
+            raise
+        except (ResearchError, LLMError) as e:
+            logger.error("テーマ「%s」の資料作成に失敗しました: %s", topic.title, e)
+            failures += 1
+            continue
+
+        if dry_run:
+            logger.info("--dry-run のため保存しません（%d 文字）", len(markdown))
+            continue
+        # 作り直し（--force）の場合は、同じテーマの古い資料と履歴を削除してから保存する
+        for old in (d for d in documents if d.primary_id == topic.primary.id):
+            (ctx.root / old.path).unlink(missing_ok=True)
+            history.remove_by_path(old.path)
+        path = document_path(docs_dir, topic.category, day, doc.slug, fallback=topic.primary.id)
+        rel = path.relative_to(ctx.root).as_posix()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(markdown, encoding="utf-8", newline="\n")
+        history.add(title=doc.title, category=topic.category, on=day, doc_path=rel)
+        documents = [d for d in documents if d.primary_id != topic.primary.id]
+        documents.append(
+            GeneratedDocument(
+                topic_title=topic.title, primary_id=topic.primary.id,
+                category=topic.category, path=rel, sources=sources,
+            )
+        )
+        logger.info("解説資料を保存しました: %s", rel)
+
+    digest_rel = _run_digest(ctx, llm, analysis, day, documents, log, dry_run)
+    if digest_rel is False:
+        failures += 1
+        digest_rel = None
+
+    if not dry_run:
+        history.save()
+        log["research"] = {
+            "documents": [d.model_dump(mode="json") for d in documents],
+            "digest": digest_rel,
+            "usage": llm.usage.model_dump(),
+        }
+        write_json_atomic(log_path, log)
+
+    u = llm.usage
+    logger.info("LLM 使用量（この処理）: %d 回 / 入力 %d / 出力 %d トークン", u.calls, u.input_tokens, u.output_tokens)
+    return failures
+
+
+def _run_digest(ctx, llm, analysis, day, documents, log, dry_run) -> str | None | bool:
+    """日次レポートを作る。保存先（相対パス）、作らなかった場合は None、失敗時は False。"""
+    settings = ctx.settings.digest
+    if not should_generate(analysis, settings):
+        logger.info("重要な情報がないため、日次レポートは作成しません")
+        return None
+    articles = digest_articles(analysis, settings)
+    try:
+        logger.info("日次レポートを作成します（対象記事 %d 件）", len(articles))
+        digest = generate_digest(llm, ctx.prompts_dir, articles, analysis)
+    except LLMBudgetExceeded:
+        raise
+    except LLMError as e:
+        logger.error("日次レポートの作成に失敗しました: %s", e)
+        return False
+
+    report_dir = ctx.root / "docs" / "daily-reports"
+    markdown = render_digest(
+        day=day, digest=digest, articles=articles, analysis=analysis, documents=documents,
+        categories=ctx.categories, report_dir=report_dir, root=ctx.root, stats=log,
+    )
+    path = report_dir / f"{day.isoformat()}.md"
+    rel = path.relative_to(ctx.root).as_posix()
+    if dry_run:
+        logger.info("--dry-run のため日次レポートは保存しません（%d 文字）", len(markdown))
+        return rel
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(markdown, encoding="utf-8", newline="\n")
+    logger.info("日次レポートを保存しました: %s", rel)
+    return rel
 
 
 def _log_analysis(result: AnalysisResult) -> None:

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Introducing Example Engine</title></head>
+<body>
+<nav><a href="/">Home</a> | <a href="/about">About</a></nav>
+<article>
+<h1>Introducing Example Engine</h1>
+<p>Example Engine is a new inference engine that separates the prefill and decode phases of large language model
+serving onto different GPU pools. Cloudflare’s team built it to improve GPU utilization under bursty workloads.</p>
+<p>The design is described in detail in <a href="https://docs.example.com/engine/architecture">the architecture guide</a>,
+and the source code is available on <a href="https://github.com/example/engine">GitHub</a>. A comparison with
+<a href="https://unrelated-site.test/post">another project</a> is also discussed.</p>
+<p>Prefill computes the key-value cache for the prompt, which is compute-bound, while decode generates tokens one at a
+time, which is memory-bandwidth-bound. Running both on the same GPU leads to interference between the two phases.</p>
+</article>
+<footer>Copyright Example</footer>
+</body>
+</html>
