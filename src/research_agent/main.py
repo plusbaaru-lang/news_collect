@@ -1,11 +1,16 @@
 """コマンドラインの入口。
 
-使い方:
-    research-agent collect             # 収集して既読記録を更新
-    research-agent collect --dry-run   # 収集結果を表示するだけ（ファイルを一切更新しない）
-    research-agent collect -v          # 詳細ログを表示
+使い方（`python -m research_agent <コマンド>`）:
+    collect                  情報源から収集し、既読記録と当日の実行ログを保存
+    analyze                  当日の候補記事を AI で選別し、結果を実行ログに保存
+    run                      collect → analyze を続けて実行（日次処理用）
 
-（`python -m research_agent collect` でも同じ）
+共通オプション:
+    -v / --verbose           詳細ログを表示
+各コマンドのオプション:
+    --dry-run                ファイルを一切更新しない
+    --mock                   AI の代わりにモック（偽物）を使う。API キー不要・費用ゼロ
+    --date YYYY-MM-DD        analyze で対象日を指定（既定は今日）
 """
 
 from __future__ import annotations
@@ -13,33 +18,28 @@ from __future__ import annotations
 import argparse
 import logging
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
-from research_agent.collector.dedup import deduplicate
-from research_agent.collector.http import create_session
-from research_agent.collector.normalize import normalize_title
-from research_agent.collector.runner import collect_all
-from research_agent.config import (
-    PROJECT_ROOT,
-    ConfigError,
-    load_categories,
-    load_settings,
-    load_sources,
-)
-from research_agent.models import Article, CollectResult
-from research_agent.storage.state import (
-    SeenArticlesStore,
-    StateFileError,
-    prune_run_logs,
-    read_json,
-    write_json_atomic,
-)
+from dotenv import load_dotenv
+
+from research_agent.analyzer.scorer import mock_scoring_responder
+from research_agent.config import PROJECT_ROOT, ConfigError
+from research_agent.llm import LLMClient, LLMError, create_llm_client
+from research_agent.llm.mock import MockLLMClient
+from research_agent.models import Article, LLMScoringResponse
+from research_agent.pipeline import AppContext, load_candidates, run_analyze, run_collect
+from research_agent.prompts import PromptError
+from research_agent.storage.state import StateFileError
 
 logger = logging.getLogger("research_agent")
 
 
 def setup_logging(verbose: bool) -> None:
+    # Windows では出力先によって文字コードが cp932（Shift-JIS）になり、
+    # 記事タイトル中の記号などで書き込みエラーになるため UTF-8 に統一する
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     logging.basicConfig(
         level=logging.DEBUG if verbose else logging.INFO,
         format="%(asctime)s %(levelname)-7s %(name)s: %(message)s",
@@ -47,91 +47,58 @@ def setup_logging(verbose: bool) -> None:
         stream=sys.stdout,  # GitHub Actions のログで時系列に読めるよう stdout に統一
     )
     # 外部ライブラリの細かいログは抑制する
-    logging.getLogger("urllib3").setLevel(logging.WARNING)
+    for name in ("urllib3", "httpx", "httpx2", "httpcore", "google_genai"):
+        logging.getLogger(name).setLevel(logging.WARNING)
 
 
-def save_run_log(path: Path, now: datetime, result: CollectResult, candidates: list[Article]) -> None:
-    """当日の実行ログを保存する。同じ日に複数回実行した場合は候補を追記する。"""
-    previous = read_json(path, default={}).get("candidates", [])
-    known_ids = {c["id"] for c in previous}
-    merged = previous + [
-        a.model_dump(mode="json") for a in candidates if a.id not in known_ids
-    ]
-    write_json_atomic(
-        path,
-        {
-            "date": now.date().isoformat(),
-            "generated_at": now.isoformat(),
-            "sources_total": result.sources_total,
-            "source_errors": [e.model_dump() for e in result.errors],
-            "candidates": merged,
-        },
-    )
+def _make_llm(ctx: AppContext, use_mock: bool, candidates: list[Article]) -> LLMClient:
+    if use_mock:
+        logger.info("モック LLM を使用します（API は呼び出しません）")
+        return MockLLMClient({LLMScoringResponse: mock_scoring_responder(candidates)})
+    return create_llm_client(ctx.settings.llm)
 
 
-def cmd_collect(args: argparse.Namespace) -> int:
-    root: Path = args.root
-    config_dir = root / "config"
-    data_dir = root / "data"
+# ---------------------------------------------------------------------------
+# 各コマンド
+# ---------------------------------------------------------------------------
+def cmd_collect(ctx: AppContext, args: argparse.Namespace) -> int:
+    result, _ = run_collect(ctx, datetime.now(timezone.utc), args.dry_run)
+    return _collect_exit_code(result.sources_total, len(result.errors))
 
-    settings = load_settings(config_dir)
-    categories = load_categories(config_dir)
-    sources = load_sources(config_dir, categories)
 
+def cmd_analyze(ctx: AppContext, args: argparse.Namespace) -> int:
+    day = args.date or datetime.now(timezone.utc).date()
+    candidates = load_candidates(ctx, day)
+    llm = _make_llm(ctx, args.mock, candidates)
+    run_analyze(ctx, llm, candidates, day, args.dry_run)
+    return 0
+
+
+def cmd_run(ctx: AppContext, args: argparse.Namespace) -> int:
     now = datetime.now(timezone.utc)
-    today = now.date()
+    result, candidates = run_collect(ctx, now, args.dry_run)
+    code = _collect_exit_code(result.sources_total, len(result.errors))
+    if code:
+        return code
+    # 当日の候補すべて（同日の過去実行分を含む）を選別対象にする。dry-run では今回分のみ
+    if not args.dry_run:
+        candidates = load_candidates(ctx, now.date())
+    llm = _make_llm(ctx, args.mock, candidates)
+    run_analyze(ctx, llm, candidates, now.date(), args.dry_run)
+    return 0
 
-    # 1. 収集
-    session = create_session(settings.collector.user_agent)
-    result = collect_all(sources, session, settings.collector, now)
-    logger.info(
-        "収集完了: %d/%d 情報源から %d 件（失敗 %d 件）",
-        result.sources_total - len(result.errors),
-        result.sources_total,
-        len(result.articles),
-        len(result.errors),
-    )
 
-    # 2. 重複排除
-    store = SeenArticlesStore(data_dir / "seen_articles.json")
-    candidates = deduplicate(
-        result.articles,
-        store.contains,
-        settings.dedup.title_similarity_threshold,
-        is_seen_title=store.contains_title,
-    )
-    logger.info("重複排除後の新規候補: %d 件", len(candidates))
-
-    for a in candidates:
-        published = a.published.strftime("%m-%d %H:%M") if a.published else "--"
-        logger.debug("  [%s] %s | %s | %s", a.category, published, a.source_id, a.title)
-
-    # 3. 保存（dry-run では何も書き込まない）
-    if args.dry_run:
-        logger.info("--dry-run のためファイルは更新しません")
-    else:
-        # 候補だけでなく「重複として除外した記事」も既読にする。
-        # そうしないと、次回は相方が既読になった結果、除外した側が新規扱いで復活してしまう。
-        for a in result.articles:
-            store.add(a.id, a.url, normalize_title(a.title), today)
-        pruned = store.prune(today, settings.storage.seen_retention_days)
-        store.save()
-
-        runs_dir = data_dir / "runs"
-        save_run_log(runs_dir / f"{today.isoformat()}.json", now, result, candidates)
-        removed = prune_run_logs(runs_dir, today, settings.storage.run_log_retention_days)
-        logger.info(
-            "保存しました: 既読 %d 件（期限切れ削除 %d 件）, 実行ログ削除 %d 件",
-            len(store), pruned, removed,
-        )
-
+def _collect_exit_code(total: int, errors: int) -> int:
     # すべての情報源が失敗した場合はネットワーク障害等の可能性が高いので異常終了にする
-    if result.sources_total and len(result.errors) == result.sources_total:
+    if total and errors == total:
         logger.error("すべての情報源で収集に失敗しました")
         return 1
     return 0
 
 
+# ---------------------------------------------------------------------------
+# 引数の定義
+# ---------------------------------------------------------------------------
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="research-agent", description="Personal IT Research Agent")
     parser.add_argument(
@@ -140,20 +107,37 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("-v", "--verbose", action="store_true", help="詳細ログを表示する")
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_collect = sub.add_parser("collect", help="情報源から記事を収集し、重複を排除する")
-    p_collect.add_argument("--dry-run", action="store_true", help="ファイルを更新せずに結果だけ表示する")
-    p_collect.set_defaults(func=cmd_collect)
+    p = sub.add_parser("collect", help="情報源から記事を収集し、重複を排除する")
+    p.add_argument("--dry-run", action="store_true", help="ファイルを更新せずに結果だけ表示する")
+    p.set_defaults(func=cmd_collect)
+
+    p = sub.add_parser("analyze", help="当日の候補記事を AI で選別する")
+    p.add_argument("--date", type=date.fromisoformat, help="対象日（YYYY-MM-DD）。既定は今日（UTC）")
+    p.add_argument("--mock", action="store_true", help="AI の代わりにモックを使う")
+    p.add_argument("--dry-run", action="store_true", help="結果を保存しない")
+    p.set_defaults(func=cmd_analyze)
+
+    p = sub.add_parser("run", help="収集 → 選別 を続けて実行する")
+    p.add_argument("--mock", action="store_true", help="AI の代わりにモックを使う")
+    p.add_argument("--dry-run", action="store_true", help="ファイルを更新しない")
+    p.set_defaults(func=cmd_run)
     return parser
 
 
 def main(argv: list[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
     setup_logging(args.verbose)
+    # .env があれば環境変数として読み込む。既に設定済みの環境変数（GitHub Secrets 等）は上書きしない
+    load_dotenv(args.root / ".env", override=False)
     try:
-        return args.func(args)
-    except (ConfigError, StateFileError) as e:
+        ctx = AppContext.load(args.root)
+        return args.func(ctx, args)
+    except (ConfigError, StateFileError, PromptError, FileNotFoundError) as e:
         logger.error("%s", e)
         return 2
+    except LLMError as e:
+        logger.error("AI の処理に失敗しました: %s", e)
+        return 3
 
 
 if __name__ == "__main__":

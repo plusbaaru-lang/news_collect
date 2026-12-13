@@ -19,3 +19,34 @@ storage:
   seen_retention_days: 90
   # data/runs/ の実行ログを保持する日数
   run_log_retention_days: 30
+
+llm:
+  # 利用する AI サービス（将来 claude / bedrock を追加予定）
+  provider: gemini
+  # API キーを読み込む環境変数名（キーそのものは .env または GitHub Secrets に置く）
+  api_key_env: GEMINI_API_KEY
+  # 用途ごとのモデル。料金: https://ai.google.dev/gemini-api/docs/pricing
+  models:
+    analysis: gemini-3.5-flash-lite   # 第1段階: 選別（大量の記事を安く評価）
+    research: gemini-3.5-flash-lite   # 第2段階: 深掘り（Phase 3 で見直す）
+  temperature: 0.2          # 低いほど出力が安定する
+  thinking_level: low       # AI 内部の推論量（minimal / low / medium / high）。高いほど高品質だが高コスト
+  max_output_tokens: 16384
+  timeout_sec: 180
+  max_retries: 3
+  # 費用の暴走を防ぐ上限（1 回の実行あたり）
+  max_calls_per_run: 10
+  max_total_tokens_per_run: 400000
+
+analysis:
+  max_candidates: 120       # 1 回の選別で AI に渡す最大記事数
+  max_topics: 2             # 深掘りするテーマ数の上限
+  min_topic_score: 3.5      # 総合点（1〜5）がこれ未満なら「重要な情報なし」として選ばない
+  history_days: 60          # 新規性判定のため AI に渡す過去テーマの期間（日）
+  # 総合点の重み（合計 1.0 でなくてもよい。比率として扱う）
+  weights:
+    importance: 0.3
+    novelty: 0.2
+    learning_value: 0.3
+    practical_relevance: 0.1
+    reliability: 0.1

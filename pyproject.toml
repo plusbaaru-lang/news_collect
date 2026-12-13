@@ -17,6 +17,8 @@ dependencies = [
     "requests>=2.31",    # HTTP 通信
     "pyyaml>=6.0",       # 設定ファイル(YAML)の読み込み
     "pydantic>=2.6",     # データ型の定義と検証
+    "google-genai>=1.0", # Gemini API 公式 SDK
+    "python-dotenv>=1.0", # ローカル実行時に .env を読み込む
 ]
 
 [project.optional-dependencies]

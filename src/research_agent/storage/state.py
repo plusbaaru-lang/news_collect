@@ -108,6 +108,33 @@ class SeenArticlesStore:
         )
 
 
+class TopicHistoryStore:
+    """深掘り済みテーマの履歴（data/topics.json）。
+
+    同じ技術を何度も深掘りしないよう、選別時に AI へ「過去に扱ったテーマ」として渡す。
+    形式: {"version": 1, "topics": [{"date": "YYYY-MM-DD", "title": "...", "category": "...", "doc_path": "..."}]}
+    """
+
+    VERSION = 1
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        data = read_json(path, default={"version": self.VERSION, "topics": []})
+        self.topics: list[dict[str, str]] = data.get("topics", [])
+
+    def recent(self, today: date, days: int) -> list[dict[str, str]]:
+        cutoff = (today - timedelta(days=days)).isoformat()
+        return [t for t in self.topics if t.get("date", "") >= cutoff]
+
+    def add(self, *, title: str, category: str, on: date, doc_path: str = "") -> None:
+        self.topics.append(
+            {"date": on.isoformat(), "title": title, "category": category, "doc_path": doc_path}
+        )
+
+    def save(self) -> None:
+        write_json_atomic(self.path, {"version": self.VERSION, "topics": self.topics})
+
+
 def prune_run_logs(runs_dir: Path, today: date, retention_days: int) -> int:
     """data/runs/ の古い実行ログ（YYYY-MM-DD.json）を削除する。"""
     if not runs_dir.exists():
