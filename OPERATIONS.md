@@ -101,6 +101,55 @@
 - GitHub Pages を無料で使うには Public リポジトリが必要（Private では有料プラン）。
 - 失敗時は Actions 画面のログを確認する。終了コード: 1 = 全情報源で収集失敗 / 2 = 設定・データファイルの異常 / 3 = AI 処理の失敗。
 
+### 6.1 日次処理を手動で実行する手順
+
+定期実行（毎朝 7:00）を待たずに動かしたいとき、設定を変えた後に動作を確かめたいときに使う。
+
+1. https://github.com/plusbaaru-lang/news_collect を開き、上部の **Actions** タブを開く
+2. 左の一覧から **Daily research** を選ぶ
+3. 右側の **Run workflow** ボタンを押す
+4. 表示された画面で設定する
+   - **Use workflow from**: `Branch: main` のまま
+   - **AI の代わりにモックを使う**: 通常はチェックを外す（チェックすると API を呼ばずに流れだけ確認できる。費用ゼロ）
+5. 緑の **Run workflow** を押す
+6. 一覧に新しい実行（黄色の ● = 実行中）が現れる。5〜10 分ほどで終わる
+
+#### 結果の確認
+
+| 表示 | 意味 | 確認すること |
+|---|---|---|
+| 緑の ✓ | 成功 | Code タブに `github-actions[bot]` の「chore: 日次リサーチ YYYY-MM-DD」コミットがあるか。公開サイトに資料が増えているか |
+| 赤の × | 一部または全部が失敗 | 実行を開く → **research** ジョブ → 「収集 → 選別 → 深掘り・レポート作成」ステップのログを見る |
+
+- 新しい記事が少ない日は「深掘りに値するテーマはありませんでした」となり、資料が増えないことがある（正常）。
+- 同じ日に何度実行しても、処理済みの記事・作成済みのテーマはスキップされる。
+
+#### 失敗したときによくある原因
+
+| ログに出るメッセージ | 原因 | 対処 |
+|---|---|---|
+| `環境変数 GEMINI_API_KEY が設定されていません` | Secrets 未登録、または名前の誤り | Settings → Secrets and variables → Actions の **Repository secrets** に `GEMINI_API_KEY` があるか確認 |
+| `Gemini API エラー（400）` / `（401）` / `（403）` | キーが無効・削除済み | Google AI Studio でキーを確認し、Secrets を更新（「4. 秘密情報の管理」） |
+| `Gemini API エラー（429）` / `呼び出しが 3 回失敗` | 利用回数の上限（無料枠） | 時間をおいて再実行。続く場合は `max_topics` を減らす |
+| `すべての情報源で収集に失敗しました` | ネットワーク障害など | 時間をおいて再実行 |
+| `git push` で失敗 | 実行中に main が更新され競合した | もう一度実行する |
+| **deploy** ジョブが失敗 | Pages の設定漏れ | Settings → Pages → Source が「GitHub Actions」になっているか確認 |
+
+### 6.2 サイトだけを作り直す手順
+
+資料ファイルを手で直したときなどは、push すれば `CI` ワークフローが自動でサイトを更新する。
+手動で作り直す場合は Actions タブ → **Deploy site** → **Run workflow**。
+
+### 6.3 ローカルで日次処理を実行する手順
+
+```powershell
+git pull                                   # 先に GitHub 上の自動コミットを取り込む
+.\.venv\Scripts\Activate.ps1
+python -m research_agent run --mock --dry-run   # 費用ゼロ・ファイル変更なしで流れを確認
+python -m research_agent run                    # 本番と同じ処理（.env の API キーを使用）
+git add data docs; git commit -m "chore: 手動リサーチ"; git push
+```
+
 ---
 
 ## 7. 依存ソフトウェア

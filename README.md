@@ -5,7 +5,11 @@
 
 **公開サイト**: https://plusbaaru-lang.github.io/news_collect/
 
-> 運用上の注意点・未対応の課題・今後の改善案は [OPERATIONS.md](OPERATIONS.md) にまとめています。
+| 文書 | 内容 |
+|---|---|
+| [OPERATIONS.md](OPERATIONS.md) | 運用上の注意点、手動実行の手順、トラブル対応、今後の改善案 |
+| [design/basic-design.md](design/basic-design.md) | 基本設計書（要件、システム構成図、処理の流れ、技術選定、セキュリティ・コスト） |
+| [design/detailed-design.md](design/detailed-design.md) | 詳細設計書（モジュール、データ形式、設定項目、処理ルール、CLI、Actions、テスト、拡張手順） |
 
 ## 開発状況
 
