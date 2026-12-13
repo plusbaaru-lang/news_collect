@@ -119,6 +119,9 @@ class DigestSettings(BaseModel):
 class Settings(BaseModel):
     """settings.yaml 全体。項目が省略されていても既定値で動くようにしている。"""
 
+    # 資料やログの「日付」を決めるタイムゾーン（UTC からの時差）。日本時間は +9
+    utc_offset_hours: int = 9
+
     collector: CollectorSettings = Field(default_factory=CollectorSettings)
     dedup: DedupSettings = Field(default_factory=DedupSettings)
     storage: StorageSettings = Field(default_factory=StorageSettings)

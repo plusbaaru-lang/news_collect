@@ -46,3 +46,14 @@ def test_unknown_category_is_rejected(tmp_path):
     )
     with pytest.raises(ConfigError):
         load_sources(tmp_path, load_categories(tmp_path))
+
+
+def test_today_uses_japan_time():
+    """UTC 22:00 は日本時間の翌朝 7:00。資料の日付は日本時間で数える。"""
+    from datetime import date, datetime, timezone
+
+    from research_agent.pipeline import AppContext
+
+    ctx = AppContext.load(PROJECT_ROOT)
+    assert ctx.today(datetime(2026, 12, 13, 22, 0, tzinfo=timezone.utc)) == date(2026, 12, 14)
+    assert ctx.today(datetime(2026, 12, 13, 14, 59, tzinfo=timezone.utc)) == date(2026, 12, 13)

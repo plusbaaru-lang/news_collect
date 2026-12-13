@@ -14,7 +14,7 @@
 | 高 | **Gemini API キーの再発行**。開発中にチャットへキーを貼ったため、漏えいしたものとして扱う | Google AI Studio で新しいキーを発行 → GitHub Secrets とローカルの `.env` に設定 → 古いキーを削除（手順は「4. 秘密情報の管理」） |
 | 中 | **Gemini の契約プラン（無料 / 有料）の確認** | Google AI Studio の API キー画面で Plan / Tier を確認。結果は下の「2. LLM の利用料金と制限」に追記する |
 | 中 | **Google Security Blog のフィードが更新されていない**（最新記事が 2026-04） | フィードの URL が変わった可能性あり。新しい URL を調べるか、`config/sources.yaml` で `enabled: false` にする |
-| 低 | **コミットにメールアドレスが記録される** | Public にすると誰でも見られる。気になる場合は GitHub の noreply アドレス（Settings → Emails）を `git config user.email` に設定する |
+| 低 | **コミットの作成者情報** | 現在のメールアドレスは仮のもの（`plusbaaru@example.com`）なので個人情報の漏えいはない。ただし GitHub アカウントとコミットが紐づかない。紐づけたい場合は GitHub の noreply アドレス（Settings → Emails）を `git config user.email` に設定する |
 
 ---
 
@@ -90,6 +90,11 @@
 ---
 
 ## 6. GitHub Actions / GitHub Pages
+
+- リポジトリ: https://github.com/plusbaaru-lang/news_collect（Public）
+- 公開サイト: https://plusbaaru-lang.github.io/news_collect/
+- 毎日 7:00（日本時間）に `daily-research.yml` が実行され、結果が `github-actions[bot]` の名前で自動コミットされる。
+  ローカルで作業する前に `git pull` して、自動コミットを取り込んでおくこと。
 
 - cron の時刻は **UTC** で指定する（日本時間 = UTC + 9 時間）。混雑時は数十分遅れることがある。
 - Public リポジトリでは、**60 日間リポジトリに動きがないと定期実行が自動停止**する。毎日の自動コミットがあれば通常は止まらないが、止まった場合は Actions 画面から再有効化する。

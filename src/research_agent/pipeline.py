@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 from research_agent.analyzer.researcher import ResearchError, gather_sources, research_topic
@@ -65,6 +65,10 @@ class AppContext:
     def prompts_dir(self) -> Path:
         return self.root / "prompts"
 
+    def today(self, now: datetime) -> date:
+        """設定のタイムゾーン（既定: 日本時間）での日付。GitHub Actions は UTC で動くため変換が必要。"""
+        return now.astimezone(timezone(timedelta(hours=self.settings.utc_offset_hours))).date()
+
     def run_log_path(self, day: date) -> Path:
         return self.data_dir / "runs" / f"{day.isoformat()}.json"
 
@@ -85,7 +89,7 @@ class AppContext:
 # ---------------------------------------------------------------------------
 def run_collect(ctx: AppContext, now: datetime, dry_run: bool) -> tuple[CollectResult, list[Article]]:
     settings = ctx.settings
-    today = now.date()
+    today = ctx.today(now)
 
     session = create_session(settings.collector.user_agent)
     result = collect_all(ctx.sources, session, settings.collector, now)
@@ -118,7 +122,7 @@ def run_collect(ctx: AppContext, now: datetime, dry_run: bool) -> tuple[CollectR
     pruned = store.prune(today, settings.storage.seen_retention_days)
     store.save()
 
-    _save_collect_log(ctx.run_log_path(today), now, result, candidates)
+    _save_collect_log(ctx.run_log_path(today), today, now, result, candidates)
     removed = prune_run_logs(ctx.data_dir / "runs", today, settings.storage.run_log_retention_days)
     logger.info(
         "保存しました: 既読 %d 件（期限切れ削除 %d 件）, 実行ログ削除 %d 件",
@@ -127,14 +131,16 @@ def run_collect(ctx: AppContext, now: datetime, dry_run: bool) -> tuple[CollectR
     return result, candidates
 
 
-def _save_collect_log(path: Path, now: datetime, result: CollectResult, candidates: list[Article]) -> None:
+def _save_collect_log(
+    path: Path, day: date, now: datetime, result: CollectResult, candidates: list[Article]
+) -> None:
     """当日の実行ログに収集結果を保存する。同じ日に複数回実行した場合は候補を追記する。"""
     log = read_json(path, default={})
     previous = log.get("candidates", [])
     known_ids = {c["id"] for c in previous}
     log.update(
         {
-            "date": now.date().isoformat(),
+            "date": day.isoformat(),
             "generated_at": now.isoformat(),
             "sources_total": result.sources_total,
             "source_errors": [e.model_dump() for e in result.errors],

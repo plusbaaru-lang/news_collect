@@ -1,0 +1,55 @@
+# Web サイトを生成して GitHub Pages に公開する（ほかのワークフローから呼び出す共通部品）
+name: Deploy site
+
+on:
+  workflow_call:      # daily-research.yml / ci.yml から呼び出される
+  workflow_dispatch:  # Actions 画面から手動でも実行できる
+
+permissions:
+  contents: read
+  pages: write        # Pages への公開に必要
+  id-token: write     # Pages への公開に必要（GitHub が発行する一時的な認証）
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得（最新の main。直前の自動コミットを含める）
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - name: Python を準備
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: サイト生成用ライブラリをインストール
+        run: pip install -e ".[docs]"
+
+      - name: サイトを生成（警告があればエラーにする）
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict
+
+      - name: 生成したサイトをアップロード
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    # 公開処理が同時に走らないようにする
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages に公開
+        id: deployment
+        uses: actions/deploy-pages@v4

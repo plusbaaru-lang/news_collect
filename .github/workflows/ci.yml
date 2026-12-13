@@ -1,0 +1,47 @@
+# コードを push したときに、テストとサイト生成を確認する。main への push なら確認後にサイトを公開
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        # Actions で使う 3.12 と、ローカル開発で使っている 3.14 の両方で確認する
+        python-version: ["3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Python ${{ matrix.python-version }} を準備
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
+
+      - name: ライブラリをインストール
+        run: pip install -e ".[dev,docs]"
+
+      - name: テスト
+        run: python -m pytest
+
+      - name: サイト生成の確認（警告があればエラー）
+        env:
+          NO_MKDOCS_2_WARNING: "1"
+        run: mkdocs build --strict
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy-pages.yml

@@ -85,7 +85,7 @@ def cmd_collect(ctx: AppContext, args: argparse.Namespace) -> int:
 
 
 def cmd_analyze(ctx: AppContext, args: argparse.Namespace) -> int:
-    day = args.date or datetime.now(timezone.utc).date()
+    day = args.date or ctx.today(datetime.now(timezone.utc))
     candidates = load_candidates(ctx, day)
     llm = _make_llm(ctx, args.mock, candidates)
     run_analyze(ctx, llm, candidates, day, args.dry_run)
@@ -93,7 +93,7 @@ def cmd_analyze(ctx: AppContext, args: argparse.Namespace) -> int:
 
 
 def cmd_research(ctx: AppContext, args: argparse.Namespace) -> int:
-    day = args.date or datetime.now(timezone.utc).date()
+    day = args.date or ctx.today(datetime.now(timezone.utc))
     analysis, _ = load_analysis(ctx, day)
     llm = _make_llm(ctx, args.mock)
     failures = run_research(ctx, llm, analysis, day, dry_run=args.dry_run, force=args.force)
@@ -107,7 +107,7 @@ def cmd_build_index(ctx: AppContext, args: argparse.Namespace) -> int:
 
 def cmd_run(ctx: AppContext, args: argparse.Namespace) -> int:
     now = datetime.now(timezone.utc)
-    day = now.date()
+    day = ctx.today(now)
     result, candidates = run_collect(ctx, now, args.dry_run)
     code = _collect_exit_code(result.sources_total, len(result.errors))
     if code:
@@ -148,13 +148,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=cmd_collect)
 
     p = sub.add_parser("analyze", help="当日の候補記事を AI で選別する")
-    p.add_argument("--date", type=date.fromisoformat, help="対象日（YYYY-MM-DD）。既定は今日（UTC）")
+    p.add_argument("--date", type=date.fromisoformat, help="対象日（YYYY-MM-DD）。既定は今日（日本時間）")
     p.add_argument("--mock", action="store_true", help="AI の代わりにモックを使う")
     p.add_argument("--dry-run", action="store_true", help="結果を保存しない")
     p.set_defaults(func=cmd_analyze)
 
     p = sub.add_parser("research", help="選定テーマの解説資料と日次レポートを作成する")
-    p.add_argument("--date", type=date.fromisoformat, help="対象日（YYYY-MM-DD）。既定は今日（UTC）")
+    p.add_argument("--date", type=date.fromisoformat, help="対象日（YYYY-MM-DD）。既定は今日（日本時間）")
     p.add_argument("--mock", action="store_true", help="AI の代わりにモックを使う")
     p.add_argument("--dry-run", action="store_true", help="資料を保存しない")
     p.add_argument("--force", action="store_true", help="作成済みのテーマも作り直す")

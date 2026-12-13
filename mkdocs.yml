@@ -4,8 +4,10 @@
 
 site_name: Personal IT Research
 site_description: 最新 IT 技術の仕組みと背景を学ぶための個人用技術ライブラリ
-# GitHub Pages の公開 URL（Phase 5 で設定する）
-# site_url: https://<ユーザー名>.github.io/<リポジトリ名>/
+# GitHub Pages の公開 URL
+site_url: https://plusbaaru-lang.github.io/news_collect/
+repo_url: https://github.com/plusbaaru-lang/news_collect
+repo_name: news_collect
 
 docs_dir: docs
 

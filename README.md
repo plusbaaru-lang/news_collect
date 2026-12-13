@@ -3,6 +3,8 @@
 最新の IT 技術情報を毎日自動で収集・選別し、「その技術は何か／なぜ登場したか／どう動くか」を
 理解するための学習資料を生成する、個人用のリサーチエージェントです。
 
+**公開サイト**: https://plusbaaru-lang.github.io/news_collect/
+
 > 運用上の注意点・未対応の課題・今後の改善案は [OPERATIONS.md](OPERATIONS.md) にまとめています。
 
 ## 開発状況
@@ -14,7 +16,7 @@
 | 2 | LLM 抽象化（Gemini）・記事の選別 | ✅ 完了 |
 | 3 | 技術的な深掘り・資料生成・日次レポート | ✅ 完了 |
 | 4 | MkDocs Material によるサイト化 | ✅ 完了 |
-| 5 | GitHub Actions による自動実行・GitHub Pages 公開 | 未着手 |
+| 5 | GitHub Actions による自動実行・GitHub Pages 公開 | 🚧 設定済み・初回実行待ち |
 
 ## セットアップ（Windows / PowerShell）
 
@@ -74,6 +76,18 @@ python -m research_agent build-index  # 一覧ページだけを作り直す（r
 - `docs/index.md`、`docs/<カテゴリ>/index.md`、`docs/daily-reports/index.md` は自動生成されます。手で編集しないでください。
 - トップページの文章は `templates/home.md`、サイトの設定は `mkdocs.yml` で変更できます。
 - Material for MkDocs は 2027-05-05 に保守終了予定です。後継の Zensical は `mkdocs.yml` をそのまま使える互換性があるため、それまでに移行を検討します。
+
+## 自動実行（GitHub Actions）
+
+| ワークフロー | タイミング | 内容 |
+|---|---|---|
+| `daily-research.yml` | 毎日 7:00（日本時間）、手動実行 | 収集 → 選別 → 深掘り・レポート作成 → `data/`・`docs/` をコミット → サイト公開 |
+| `ci.yml` | main への push、Pull Request | テスト（Python 3.12 / 3.14）とサイト生成の確認 → main ならサイト公開 |
+| `deploy-pages.yml` | 上の 2 つから呼び出し、手動実行 | サイトを生成して GitHub Pages に公開 |
+
+- 手動実行: GitHub の **Actions** タブ → **Daily research** → **Run workflow**（「モックを使う」にチェックすると API を呼ばずに動作確認できる）
+- 必要な設定: Repository secrets に `GEMINI_API_KEY`、Settings → Pages の Source を「GitHub Actions」
+- 失敗したとき: Actions タブで赤くなった実行を開き、「収集 → 選別 → 深掘り・レポート作成」のログを確認する
 
 ## テスト
 
