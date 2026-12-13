@@ -1,0 +1,26 @@
+# --- 秘密情報（絶対にコミットしない） ---
+.env
+.env.*
+!.env.example
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+build/
+dist/
+
+# --- MkDocs のビルド成果物（GitHub Actions で毎回生成する） ---
+site/
+
+# --- エディタ / OS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- 一時ファイル ---
+*.tmp

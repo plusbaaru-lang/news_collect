@@ -1,0 +1,178 @@
+# 情報源の一覧。追加・削除・一時停止はこのファイルだけで行える。
+#
+# 各項目の意味:
+#   id:          一意な識別子（英数字とハイフン）
+#   name:        表示名
+#   url:         フィードの URL
+#   type:        取得方式。現在は rss（RSS / Atom 両対応）のみ
+#   category:    既定のカテゴリ（categories.yaml の id）。最終的な分類は AI が行う
+#   reliability: official = 公式情報 / media = 専門メディア等の二次情報
+#   enabled:     false にすると収集を一時停止
+
+sources:
+  # ---------------- Cloud ----------------
+  - id: aws-whats-new
+    name: AWS What's New
+    url: https://aws.amazon.com/about-aws/whats-new/recent/feed/
+    type: rss
+    category: cloud
+    reliability: official
+    enabled: true
+
+  - id: aws-news-blog
+    name: AWS News Blog
+    url: https://aws.amazon.com/blogs/aws/feed/
+    type: rss
+    category: cloud
+    reliability: official
+    enabled: true
+
+  - id: azure-updates
+    name: Azure Updates
+    url: https://www.microsoft.com/releasecommunications/api/v2/azure/rss
+    type: rss
+    category: cloud
+    reliability: official
+    enabled: true
+
+  - id: google-cloud-blog
+    name: Google Cloud Blog
+    url: https://cloudblog.withgoogle.com/rss/
+    type: rss
+    category: cloud
+    reliability: official
+    enabled: true
+
+  # ---------------- AI ----------------
+  - id: openai-news
+    name: OpenAI News
+    url: https://openai.com/news/rss.xml
+    type: rss
+    category: ai
+    reliability: official
+    enabled: true
+
+  - id: google-ai-blog
+    name: Google AI Blog
+    url: https://blog.google/technology/ai/rss/
+    type: rss
+    category: ai
+    reliability: official
+    enabled: true
+
+  - id: huggingface-blog
+    name: Hugging Face Blog
+    url: https://huggingface.co/blog/feed.xml
+    type: rss
+    category: ai
+    reliability: official
+    enabled: true
+
+  - id: nvidia-developer-blog
+    name: NVIDIA Technical Blog
+    url: https://developer.nvidia.com/blog/feed
+    type: rss
+    category: ai
+    reliability: official
+    enabled: true
+
+  # ---------------- Infrastructure ----------------
+  - id: kubernetes-blog
+    name: Kubernetes Blog
+    url: https://kubernetes.io/feed.xml
+    type: rss
+    category: infrastructure
+    reliability: official
+    enabled: true
+
+  - id: cncf-blog
+    name: CNCF Blog
+    url: https://www.cncf.io/feed/
+    type: rss
+    category: infrastructure
+    reliability: official
+    enabled: true
+
+  - id: redhat-blog
+    name: Red Hat Blog
+    url: https://www.redhat.com/en/rss/blog
+    type: rss
+    category: infrastructure
+    reliability: official
+    enabled: true
+
+  # ---------------- Network ----------------
+  - id: cloudflare-blog
+    name: Cloudflare Blog
+    url: https://blog.cloudflare.com/rss/
+    type: rss
+    category: network
+    reliability: official
+    enabled: true
+
+  - id: apnic-blog
+    name: APNIC Blog
+    url: https://blog.apnic.net/feed/
+    type: rss
+    category: network
+    reliability: official
+    enabled: true
+
+  # ---------------- Security ----------------
+  - id: jpcert
+    name: JPCERT/CC
+    url: https://www.jpcert.or.jp/rss/jpcert.rdf
+    type: rss
+    category: security
+    reliability: official
+    enabled: true
+
+  - id: cisa-advisories
+    name: CISA Cybersecurity Advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+    type: rss
+    category: security
+    reliability: official
+    enabled: true
+
+  - id: google-security-blog
+    name: Google Security Blog
+    url: https://security.googleblog.com/feeds/posts/default
+    type: rss
+    category: security
+    reliability: official
+    enabled: true
+
+  # ---------------- Database / Data Engineering ----------------
+  - id: postgresql-news
+    name: PostgreSQL News
+    url: https://www.postgresql.org/news.rss
+    type: rss
+    category: database
+    reliability: official
+    enabled: true
+
+  - id: duckdb-blog
+    name: DuckDB Blog
+    url: https://duckdb.org/feed.xml
+    type: rss
+    category: database
+    reliability: official
+    enabled: true
+
+  - id: trino-blog
+    name: Trino Blog
+    url: https://trino.io/feed.xml
+    type: rss
+    category: database
+    reliability: official
+    enabled: true
+
+  # ---------------- 国内メディア（二次情報） ----------------
+  - id: publickey
+    name: Publickey
+    url: https://www.publickey1.jp/atom.xml
+    type: rss
+    category: cloud
+    reliability: media
+    enabled: true

@@ -1,0 +1,28 @@
+# 技術カテゴリの定義。
+# id は sources.yaml の category や docs/ 配下のフォルダ名と一致させる。
+# keywords は Phase 2 以降で AI に分類のヒントとして渡す。
+
+categories:
+  - id: cloud
+    name: クラウド
+    keywords: [AWS, Azure, Google Cloud, クラウドアーキテクチャ, クラウドセキュリティ, FinOps]
+
+  - id: ai
+    name: AI
+    keywords: [LLM, RAG, AI Agent, MCP, マルチエージェント, 推論基盤, GPU, CUDA, TensorRT, オープンウェイトモデル, ニューロシンボリックAI]
+
+  - id: infrastructure
+    name: インフラ
+    keywords: [Kubernetes, OpenShift, Linux, 仮想化, コンテナ, GPUサーバー, ストレージ]
+
+  - id: network
+    name: ネットワーク
+    keywords: [ネットワークアーキテクチャ, SDN, ロードバランサー, DNS, ネットワークセキュリティ]
+
+  - id: security
+    name: セキュリティ
+    keywords: [脆弱性, ゼロトラスト, IAM, セキュリティアーキテクチャ, JPCERT/CC, CISA, NVD]
+
+  - id: database
+    name: データベース / データ基盤
+    keywords: [PostgreSQL, DuckDB, Trino, Apache Iceberg, Hive, データレイク, 分散データベース, データ分析基盤]

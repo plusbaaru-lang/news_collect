@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Sample Security Feed</title>
+  <id>urn:example:feed</id>
+  <updated>2026-12-12T00:00:00Z</updated>
+  <entry>
+    <title>Critical Vulnerability in Example Server</title>
+    <link href="https://Security.Example.org/advisory/2026-001#details"/>
+    <id>urn:example:2026-001</id>
+    <updated>2026-12-12T03:00:00Z</updated>
+    <summary>A critical issue was fixed.</summary>
+  </entry>
+</feed>

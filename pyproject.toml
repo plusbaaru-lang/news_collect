@@ -1,0 +1,36 @@
+# プロジェクトの設定ファイル。
+# 依存ライブラリはここで一元管理する（requirements.txt は使わない）。
+#   本体のみ:      pip install -e .
+#   開発用込み:    pip install -e ".[dev]"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-it-research"
+version = "0.1.0"
+description = "最新IT技術を自動調査し、学習用ドキュメントを生成する個人用エージェント"
+requires-python = ">=3.12"
+dependencies = [
+    "feedparser>=6.0",   # RSS / Atom の解析
+    "requests>=2.31",    # HTTP 通信
+    "pyyaml>=6.0",       # 設定ファイル(YAML)の読み込み
+    "pydantic>=2.6",     # データ型の定義と検証
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+# `research-agent collect` のようにコマンドとして実行できるようにする
+[project.scripts]
+research-agent = "research_agent.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

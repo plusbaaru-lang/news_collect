@@ -1,0 +1,21 @@
+# 動作設定。コードを変更せずに挙動を調整するための値をまとめる。
+
+collector:
+  # 1 リクエストあたりのタイムアウト（秒）
+  request_timeout_sec: 20
+  # 1 つの情報源から取り込む最大件数（新しい順）
+  max_items_per_source: 30
+  # 公開日がこの日数より古い記事は対象外にする（初回実行で過去記事が大量に入るのを防ぐ）
+  max_age_days: 3
+  # 外部サイトに名乗る User-Agent（個人情報は含めない）
+  user_agent: "PersonalITResearchAgent/0.1 (+personal learning project)"
+
+dedup:
+  # タイトルの類似度がこの値以上なら同じ話題とみなす（0.0〜1.0）
+  title_similarity_threshold: 0.9
+
+storage:
+  # 既読記事の記録を保持する日数
+  seen_retention_days: 90
+  # data/runs/ の実行ログを保持する日数
+  run_log_retention_days: 30

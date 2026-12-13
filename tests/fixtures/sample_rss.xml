@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Sample Cloud Blog</title>
+    <link>https://example.com/</link>
+    <description>Sample feed for tests</description>
+    <item>
+      <title>New Managed Kubernetes Feature Released</title>
+      <link>https://example.com/blog/k8s-feature/?utm_source=rss&amp;utm_medium=feed</link>
+      <description>&lt;p&gt;We are &lt;b&gt;excited&lt;/b&gt; to announce &amp;amp; release...&lt;/p&gt;</description>
+      <pubDate>Fri, 11 Dec 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Old Announcement</title>
+      <link>https://example.com/blog/old</link>
+      <description>This is too old.</description>
+      <pubDate>Mon, 01 Jun 2026 09:00:00 GMT</pubDate>
+    </item>
+    <item>
+      <title>Undated Post</title>
+      <link>https://example.com/blog/undated</link>
+      <description>No date here.</description>
+    </item>
+    <item>
+      <title></title>
+      <link>https://example.com/blog/no-title</link>
+    </item>
+  </channel>
+</rss>
