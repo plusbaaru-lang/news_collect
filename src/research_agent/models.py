@@ -59,7 +59,7 @@ class LLMModels(BaseModel):
     """用途（役割）ごとのモデル名。コード側は役割名だけを指定する。"""
 
     analysis: str = "gemini-3.5-flash-lite"   # 第1段階: 記事の選別
-    research: str = "gemini-3.5-flash-lite"   # 第2段階: 技術的な深掘り
+    research: str = "gemini-3.5-flash"        # 第2段階: 技術的な深掘り
     digest: str = "gemini-3.5-flash-lite"     # 日次レポート
 
 
@@ -78,7 +78,7 @@ class LLMSettings(BaseModel):
     temperature: float = 0.2
     thinking_level: ThinkingLevels = Field(default_factory=ThinkingLevels)
     max_output_tokens: int = 32768
-    timeout_sec: float = 180
+    timeout_sec: float = 600
     max_retries: int = 3
     # 費用の暴走を防ぐ上限（1 回の実行あたり）
     max_calls_per_run: int = 10

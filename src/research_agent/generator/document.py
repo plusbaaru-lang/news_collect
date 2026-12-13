@@ -45,6 +45,7 @@ def _front_matter(doc: LLMResearchDocument, topic: SelectedTopic, day: date, mod
     # JSON の文字列表記は YAML としても正しいため、記号を含むタイトルも安全に書ける
     fields = {
         "title": " ".join(doc.title.split()),
+        "description": " ".join(doc.one_line_summary.split()),
         "date": day.isoformat(),
         "category": topic.category,
         "tags": [" ".join(t.split()) for t in doc.tags if t.strip()],

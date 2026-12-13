@@ -1,0 +1,83 @@
+# MkDocs（Markdown から Web サイトを作るツール）の設定ファイル
+#   ローカルで確認: mkdocs serve   → http://127.0.0.1:8000
+#   サイトを生成:   mkdocs build   → site/ フォルダに HTML が出力される
+
+site_name: Personal IT Research
+site_description: 最新 IT 技術の仕組みと背景を学ぶための個人用技術ライブラリ
+# GitHub Pages の公開 URL（Phase 5 で設定する）
+# site_url: https://<ユーザー名>.github.io/<リポジトリ名>/
+
+docs_dir: docs
+
+theme:
+  name: material
+  language: ja
+  features:
+    - navigation.tabs          # 上部にカテゴリのタブを表示
+    - navigation.indexes       # 各カテゴリの index.md をセクションのトップページにする
+    - navigation.top           # 「トップへ戻る」ボタン
+    - navigation.footer
+    - search.suggest           # 検索候補の表示
+    - search.highlight         # 検索語を本文中で強調
+    - content.code.copy        # コードブロックにコピーボタン
+    - toc.follow
+  palette:
+    # 端末の設定（ライト / ダーク）に合わせて切り替え。手動切り替えボタンも表示
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-night
+        name: ダークモードに切り替え
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/weather-sunny
+        name: ライトモードに切り替え
+  icon:
+    logo: material/book-open-page-variant
+
+plugins:
+  - search:
+      lang: ja                 # 日本語の検索に対応
+  - tags                       # 資料の tags からタグ一覧ページを作る（docs/tags.md）
+
+markdown_extensions:
+  - admonition                 # !!! note などの注記ブロック
+  - pymdownx.details           # ??? で折りたたみ可能な注記（理解度確認問題の解答）
+  - pymdownx.superfences:      # コードブロックの拡張と Mermaid 図
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:        # コードの色分け
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - tables
+  - attr_list
+  - toc:
+      permalink: true          # 見出しにリンク用のアンカーを付ける
+
+# 上部タブ（ナビゲーション）。各資料は一覧ページと検索から辿る
+nav:
+  - ホーム: index.md
+  - 日次レポート: daily-reports/index.md
+  - クラウド: cloud/index.md
+  - AI: ai/index.md
+  - インフラ: infrastructure/index.md
+  - ネットワーク: network/index.md
+  - セキュリティ: security/index.md
+  - データ基盤: database/index.md
+  - タグ: tags.md
+
+# ナビゲーションに載せない資料ページについての通知を抑制する（一覧ページから辿るため）
+not_in_nav: |
+  /*/*.md
+
+validation:
+  links:
+    not_found: warn
+    anchors: warn

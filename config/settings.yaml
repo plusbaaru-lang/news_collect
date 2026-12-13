@@ -28,7 +28,7 @@ llm:
   # 用途ごとのモデル。料金: https://ai.google.dev/gemini-api/docs/pricing
   models:
     analysis: gemini-3.5-flash-lite   # 第1段階: 選別（大量の記事を安く評価）
-    research: gemini-3.5-flash-lite   # 第2段階: 深掘り（品質が不足なら上位モデルを検討）
+    research: gemini-3.5-flash        # 第2段階: 深掘り（品質重視で上位モデル）
     digest: gemini-3.5-flash-lite     # 日次レポート
   temperature: 0.2          # 低いほど出力が安定する
   # AI 内部の推論量（minimal / low / medium / high）。高いほど高品質だが出力トークン（費用）が増える
@@ -37,7 +37,7 @@ llm:
     research: medium
     digest: low
   max_output_tokens: 32768
-  timeout_sec: 180
+  timeout_sec: 600         # 上位モデルの長文生成は数分かかることがある
   max_retries: 3
   # 費用の暴走を防ぐ上限（1 回の実行あたり）
   max_calls_per_run: 10

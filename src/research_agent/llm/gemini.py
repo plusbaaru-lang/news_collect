@@ -58,6 +58,9 @@ class GeminiClient(LLMClient):
             except (ValidationError, LLMError) as e:
                 # 出力が壊れていた・途中で切れた場合。再生成すれば直ることがある
                 last_error = e
+            except Exception as e:  # noqa: BLE001
+                # タイムアウト・通信断など（SDK 内部の HTTP ライブラリの例外）。時間をおけば直ることがある
+                last_error = e
 
             if attempt < self.settings.max_retries:
                 wait = 5 * 2 ** (attempt - 1)  # 5秒, 10秒, 20秒 …

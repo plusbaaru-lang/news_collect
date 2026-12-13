@@ -2679,7 +2679,7 @@
         "topic_title": "Rust製推論エンジン Infire のアーキテクチャと設計知見",
         "primary_id": "a31a550b7fe080ec",
         "category": "infrastructure",
-        "path": "docs/infrastructure/2026-12-13-infire-architecture-and-design.md",
+        "path": "docs/infrastructure/2026-12-13-infire-disaggregated-prefill.md",
         "sources": [
           {
             "id": "S1",
@@ -2715,7 +2715,7 @@
         "topic_title": "AIエージェントの信頼性向上：ガードレール構築とマルチステージ監視",
         "primary_id": "f71683ed1b61445f",
         "category": "ai",
-        "path": "docs/ai/2026-12-13-ai-agent-reliability-guardrails-otel.md",
+        "path": "docs/ai/2026-12-13-ai-agent-guardrails-and-multistage-tracing.md",
         "sources": [
           {
             "id": "S1",
@@ -2766,7 +2766,7 @@
     "usage": {
       "calls": 3,
       "input_tokens": 32161,
-      "output_tokens": 10489
+      "output_tokens": 34144
     }
   }
 }

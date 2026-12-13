@@ -90,7 +90,8 @@ def render_digest(
     out = [
         "---",
         f'title: "日次レポート {day.isoformat()}"',
-        f"date: {day.isoformat()}",
+        f"description: {json.dumps(' '.join(digest.headline.split()), ensure_ascii=False)}",
+        f'date: "{day.isoformat()}"',
         "---",
         "",
         f"# 日次レポート {day.isoformat()}",

@@ -11,7 +11,7 @@
 | 1 | 情報収集（RSS）・重複排除・状態保存 | ✅ 完了 |
 | 2 | LLM 抽象化（Gemini）・記事の選別 | ✅ 完了 |
 | 3 | 技術的な深掘り・資料生成・日次レポート | ✅ 完了 |
-| 4 | MkDocs Material によるサイト化 | 未着手 |
+| 4 | MkDocs Material によるサイト化 | ✅ 完了 |
 | 5 | GitHub Actions による自動実行・GitHub Pages 公開 | 未着手 |
 
 ## セットアップ（Windows / PowerShell）
@@ -19,7 +19,7 @@
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1          # 仮想環境を有効化（プロンプトに (.venv) が付く）
-pip install -e ".[dev]"               # 本プロジェクトと開発用ライブラリをインストール
+pip install -e ".[dev,docs]"          # 本プロジェクトと開発用・サイト生成用ライブラリをインストール
 copy .env.example .env                # Phase 2 以降で API キーを記入
 ```
 
@@ -60,6 +60,18 @@ python -m research_agent run                   # collect → analyze → researc
 - `docs/daily-reports/YYYY-MM-DD.md` … 日次レポート（重要な情報がない日は作成しない）
 - 参考資料の一覧は、実際に取得できたページの記録から機械的に作成します（AI に URL を書かせない）。
 - 深掘りでは、中心記事・関連記事に加え、本文中のリンクのうち `settings.yaml` の `official_domains` に該当するページだけを追加で読みます。robots.txt で禁止されたページは読みません。
+
+## Web サイトの確認
+
+```powershell
+python -m mkdocs serve            # http://127.0.0.1:8000 で閲覧（ファイルを変更すると自動で再読み込み）
+python -m mkdocs build --strict   # site/ に HTML を生成（警告があればエラーにする）
+python -m research_agent build-index  # 一覧ページだけを作り直す（research の最後にも自動実行）
+```
+
+- `docs/index.md`、`docs/<カテゴリ>/index.md`、`docs/daily-reports/index.md` は自動生成されます。手で編集しないでください。
+- トップページの文章は `templates/home.md`、サイトの設定は `mkdocs.yml` で変更できます。
+- Material for MkDocs は 2027-05-05 に保守終了予定です。後継の Zensical は `mkdocs.yml` をそのまま使える互換性があるため、それまでに移行を検討します。
 
 ## テスト
 

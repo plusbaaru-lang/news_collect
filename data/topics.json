@@ -5,13 +5,13 @@
       "date": "2026-12-13",
       "title": "Rust製推論エンジン Infire のアーキテクチャと設計知見",
       "category": "infrastructure",
-      "doc_path": "docs/infrastructure/2026-12-13-infire-architecture-and-design.md"
+      "doc_path": "docs/infrastructure/2026-12-13-infire-disaggregated-prefill.md"
     },
     {
       "date": "2026-12-13",
-      "title": "AIエージェントの信頼性向上：ガードレール構築とマルチステージ監視",
+      "title": "AIエージェントの信頼性向上：ガードレール構築とマルチステージ監視の実践ガイド",
       "category": "ai",
-      "doc_path": "docs/ai/2026-12-13-ai-agent-reliability-guardrails-otel.md"
+      "doc_path": "docs/ai/2026-12-13-ai-agent-guardrails-and-multistage-tracing.md"
     }
   ]
 }

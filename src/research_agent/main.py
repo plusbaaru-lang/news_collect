@@ -4,6 +4,7 @@
     collect                  情報源から収集し、既読記録と当日の実行ログを保存
     analyze                  当日の候補記事を AI で選別し、結果を実行ログに保存
     research                 選定テーマの解説資料（docs/<カテゴリ>/）と日次レポートを作成
+    build-index              Web サイトの一覧ページを作り直す（research の最後にも自動実行）
     run                      collect → analyze → research を続けて実行（日次処理用）
 
 共通オプション:
@@ -28,6 +29,7 @@ from research_agent.analyzer.researcher import mock_research_responder
 from research_agent.analyzer.scorer import mock_scoring_responder
 from research_agent.config import PROJECT_ROOT, ConfigError
 from research_agent.generator.digest import mock_digest_responder
+from research_agent.generator.site_index import build_site_indexes
 from research_agent.llm import LLMClient, LLMError, create_llm_client
 from research_agent.llm.mock import MockLLMClient
 from research_agent.models import Article, LLMDigest, LLMResearchDocument, LLMScoringResponse
@@ -98,6 +100,11 @@ def cmd_research(ctx: AppContext, args: argparse.Namespace) -> int:
     return 3 if failures else 0
 
 
+def cmd_build_index(ctx: AppContext, args: argparse.Namespace) -> int:
+    build_site_indexes(ctx.root, ctx.categories)
+    return 0
+
+
 def cmd_run(ctx: AppContext, args: argparse.Namespace) -> int:
     now = datetime.now(timezone.utc)
     day = now.date()
@@ -152,6 +159,9 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--dry-run", action="store_true", help="資料を保存しない")
     p.add_argument("--force", action="store_true", help="作成済みのテーマも作り直す")
     p.set_defaults(func=cmd_research)
+
+    p = sub.add_parser("build-index", help="Web サイトの一覧ページ（トップ・カテゴリ別・日次レポート）を作り直す")
+    p.set_defaults(func=cmd_build_index)
 
     p = sub.add_parser("run", help="収集 → 選別 → 深掘り・レポート作成 を続けて実行する")
     p.add_argument("--mock", action="store_true", help="AI の代わりにモックを使う")

@@ -26,6 +26,7 @@ from research_agent.generator.digest import (
     should_generate,
 )
 from research_agent.generator.document import document_path, render_document
+from research_agent.generator.site_index import build_site_indexes
 from research_agent.llm.base import LLMBudgetExceeded, LLMClient, LLMError
 from research_agent.models import (
     AnalysisResult,
@@ -280,6 +281,7 @@ def run_research(
             "usage": llm.usage.model_dump(),
         }
         write_json_atomic(log_path, log)
+        build_site_indexes(ctx.root, ctx.categories)
 
     u = llm.usage
     logger.info("LLM 使用量（この処理）: %d 回 / 入力 %d / 出力 %d トークン", u.calls, u.input_tokens, u.output_tokens)

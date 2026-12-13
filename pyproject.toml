@@ -26,6 +26,10 @@ dependencies = [
 dev = [
     "pytest>=8.0",
 ]
+# Web サイトの生成用（GitHub Actions でも使用）
+docs = [
+    "mkdocs-material>=9.6",
+]
 
 # `research-agent collect` のようにコマンドとして実行できるようにする
 [project.scripts]

@@ -185,7 +185,8 @@ def test_run_research_end_to_end(tmp_path, monkeypatch):
 
     # --force で作り直しても、資料ファイルと履歴は重複しない
     run_research(ctx, llm, analysis, day, dry_run=False, force=True)
-    assert [p.name for p in (tmp_path / "docs" / "ai").iterdir()] == ["2026-12-13-mock-document.md"]
+    names = sorted(p.name for p in (tmp_path / "docs" / "ai").iterdir())
+    assert names == ["2026-12-13-mock-document.md", "index.md"]  # index.md は自動生成の一覧ページ
     import json
     topics = json.loads((tmp_path / "data" / "topics.json").read_text(encoding="utf-8"))["topics"]
     assert len(topics) == 1
