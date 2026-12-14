@@ -1,0 +1,63 @@
+{
+  "date": "2026-12-14",
+  "generated_at": "2026-12-14T09:52:29.125696+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "65272566728f5f0d",
+      "url": "https://blog.apnic.net/2026/12/14/big-dumb-networking",
+      "title": "Big, dumb networking",
+      "summary": "AI training networks are pushing the limits of speed and reliability by moving complexity out of network switches and into connected devices. Building big, dumb networks may work for AI training but does it suit other applications?",
+      "published": "2026-12-14T04:27:24Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "504e17942caa036e",
+      "url": "https://www.postgresql.org/about/news/introducing-pgassistant-41-and-the-first-release-of-pgassistant-auto-tune-3470",
+      "title": "Introducing pgAssistant 4.1 and the first release of pgAssistant Auto-Tune",
+      "summary": "Both releases support the same goal: helping teams build a continuous PostgreSQL improvement process, from identifying issues to implementing changes and measuring the results. pgAssistant 4.1: Clearer insights, easier decisions Version 4.1 brings a refreshed visual identity, light and dark themes, and a more focused interface across the Dashboard, advisors, and Executive Plan. The emphasis is on making database findings easier to understand and act on: Compact dashboards with direct access to…",
+      "published": "2026-12-14T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "f682254ae3169f21",
+      "url": "https://www.postgresql.org/about/news/postgres-19-support-added-to-pglifecycle-pgfmt-libpgfmt-libpgdump-postgres-lsp-and-tree-sitter-postgres-3469",
+      "title": "Postgres 19 support added to pglifecycle, pgfmt, libpgfmt, libpgdump, postgres-lsp, and tree-sitter-postgres",
+      "summary": "I am pleased to announce updates to six of my PostgreSQL related projects. These include the first stable release of the pglifecycle Rust rewrite, streaming archive support in libpgdump, and improvements to SQL parsing, formatting, and editor integration. pglifecycle 2.1.0 pglifecycle manages PostgreSQL schemas as version controlled YAML files, with commands to pull schemas from a database or dump archive, build restorable archives, and deploy schema changes. Version 2.0 was the first stable re…",
+      "published": "2026-12-14T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "4b98190f7f91ae22",
+      "url": "https://www.publickey1.jp/blog/26/hashicorp_1.html",
+      "title": "HashiCorp、社内の開発システムとクラウドサービスへの不正アクセス検知を発表。ユーザーは念のため設定や監視の強化を",
+      "summary": "IBM傘下のHashiCorpは、同社内の開発システムとしてソフトウェアのビルドやテスト、署名などに用いている継続的インテグレーションシステム（以下、CIシステム）において悪意ある活動が発見されたこと、そしてTerraformをクラウドサー...",
+      "published": "2026-12-13T15:16:27Z",
+      "source_id": "publickey",
+      "source_name": "Publickey",
+      "category": "cloud",
+      "reliability": "media"
+    },
+    {
+      "id": "36b893bb4a12a5a4",
+      "url": "https://www.publickey1.jp/blog/26/grafana_labsaiai.html",
+      "title": "Grafana Labs、ローカルAIでインシデント調査支援など実現するオブザーバビリティに特化したオープンウェイトAIモデル公開",
+      "summary": "オープンソースの監視ツール「Grafana」の開発を主導するGrafana Labsは、オブザーバビリティに特化したオープンウェイトのAIモデル「Grafana O11y-1 Flash」を公開しました。 Introducing Graf...",
+      "published": "2026-12-13T15:08:28Z",
+      "source_id": "publickey",
+      "source_name": "Publickey",
+      "category": "cloud",
+      "reliability": "media"
+    }
+  ]
+}

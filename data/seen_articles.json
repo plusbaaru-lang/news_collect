@@ -46,6 +46,11 @@
       "title_key": "trainingthenextolmowithgooglecloudtpus",
       "first_seen": "2026-12-13"
     },
+    "36b893bb4a12a5a4": {
+      "url": "https://www.publickey1.jp/blog/26/grafana_labsaiai.html",
+      "title_key": "grafanalabsローカルaiでインシデント調査支援など実現するオブザーバビリティに特化したオープンウェイトaiモデル公開",
+      "first_seen": "2026-12-14"
+    },
     "396bdfaf7aa1e675": {
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-05",
       "title_key": "sunhillosureline",
@@ -96,10 +101,20 @@
       "title_key": "amazonsesintroducesautonomousrepliestoenableaipoweredemailconversations",
       "first_seen": "2026-12-13"
     },
+    "4b98190f7f91ae22": {
+      "url": "https://www.publickey1.jp/blog/26/hashicorp_1.html",
+      "title_key": "hashicorp社内の開発システムとクラウドサービスへの不正アクセス検知を発表ユーザーは念のため設定や監視の強化を",
+      "first_seen": "2026-12-14"
+    },
     "4f5207c91b49e7bb": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-available-in-south-america-sao-paulo-region",
       "title_key": "awsquickisnowavailableinthesouthamericasãopauloregion",
       "first_seen": "2026-12-13"
+    },
+    "504e17942caa036e": {
+      "url": "https://www.postgresql.org/about/news/introducing-pgassistant-41-and-the-first-release-of-pgassistant-auto-tune-3470",
+      "title_key": "introducingpgassistant41andthefirstreleaseofpgassistantautotune",
+      "first_seen": "2026-12-14"
     },
     "507423f05a0cbf79": {
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
@@ -125,6 +140,11 @@
       "url": "https://cloud.google.com/blog/products/identity-security/securing-the-ai-supply-chain-with-virustotal-and-wiz",
       "title_key": "securingtheagenticsupplychainwithvirustotalandwiz",
       "first_seen": "2026-12-13"
+    },
+    "65272566728f5f0d": {
+      "url": "https://blog.apnic.net/2026/12/14/big-dumb-networking",
+      "title_key": "bigdumbnetworking",
+      "first_seen": "2026-12-14"
     },
     "68d1d8c1635eed71": {
       "url": "https://cloud.google.com/blog/products/data-analytics/whats-new-with-cortex-framework-ground-gemini-agents-faster",
@@ -375,6 +395,11 @@
       "url": "https://cloud.google.com/blog/topics/developers-practitioners/decision-models-in-adk",
       "title_key": "decisionmodelsinadk",
       "first_seen": "2026-12-13"
+    },
+    "f682254ae3169f21": {
+      "url": "https://www.postgresql.org/about/news/postgres-19-support-added-to-pglifecycle-pgfmt-libpgfmt-libpgdump-postgres-lsp-and-tree-sitter-postgres-3469",
+      "title_key": "postgres19supportaddedtopglifecyclepgfmtlibpgfmtlibpgdumppostgreslspandtreesitterpostgres",
+      "first_seen": "2026-12-14"
     },
     "f71683ed1b61445f": {
       "url": "https://cloud.google.com/blog/topics/developers-practitioners/designing-better-loops-how-to-build-reliable-guardrails-for-multi-agent-coding",
