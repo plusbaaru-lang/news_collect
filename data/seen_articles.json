@@ -26,6 +26,11 @@
       "title_key": "preservinghumanunderstandingintheageofsuperintelligence",
       "first_seen": "2026-12-16"
     },
+    "06f85fd81bf865d1": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-fsx-lustre-cloudwatch-metrics",
+      "title_key": "amazonfsxforlustreimprovesobservabilityofautomaticexportandimportwithnewamazoncloudwatchmetrics",
+      "first_seen": "2026-12-16"
+    },
     "07658956d3a44794": {
       "url": "https://openai.com/index/is-insurance-the-answer",
       "title_key": "isinsurancetheanswer",
@@ -61,6 +66,16 @@
       "title_key": "pgdayboston2027callforpapersisopen",
       "first_seen": "2026-12-16"
     },
+    "1788651d707a60e0": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/private-ca-synchronous-issuance",
+      "title_key": "awsprivatecanowsupportssynchronousissuanceandhigherrequestrates",
+      "first_seen": "2026-12-16"
+    },
+    "17baebed1ccd3fd7": {
+      "url": "https://blog.apnic.net/2026/12/16/seventy-as-0-aspa-objects-and-the-networks-behind-them",
+      "title_key": "seventyas0aspaobjectsandthenetworksbehindthem",
+      "first_seen": "2026-12-16"
+    },
     "18d18ae73233f2ae": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks",
       "title_key": "awsnetworkfirewallnowdetectsagenticoffensiveframeworks",
@@ -80,6 +95,11 @@
       "url": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
       "title_key": "newupdatestosynthiddetector",
       "first_seen": "2026-12-13"
+    },
+    "1e8315f87ebad291": {
+      "url": "https://huggingface.co/blog/diffusersjs",
+      "title_key": "introducingdiffusersjslocalimagevideoandmusicgenerationinyourbrowser",
+      "first_seen": "2026-12-16"
     },
     "1eb316b6d5ceac8e": {
       "url": "https://www.cncf.io/blog/2026/12/10/federated-anchors-simplifying-linkerd-multicluster-trust-and-certificate-rotation",
@@ -126,6 +146,11 @@
       "title_key": "pgbreaker010released",
       "first_seen": "2026-12-16"
     },
+    "3550cb49f9b33c25": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/deadline-cloud-multi-region-fleets",
+      "title_key": "awsdeadlinecloudnowsupportsmultiregionfleets",
+      "first_seen": "2026-12-16"
+    },
     "357692c778c018cd": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london",
       "title_key": "amazonbedrockaddsclaudesonnet55andclaudehaiku55inregionsupportintheuklondon",
@@ -155,6 +180,11 @@
       "url": "https://huggingface.co/blog/training-swarms-part-2",
       "title_key": "swarmssolosmessageboardsandartifactorywhendoesithelptoletaswarmtalk",
       "first_seen": "2026-12-13"
+    },
+    "3fc72f70c656e46b": {
+      "url": "https://azure.microsoft.com/updates?id=583252",
+      "title_key": "launchedgenerallyavailablemeasuresynchronizationlagforazuresqldatabasegeoreplicasintheazureportal",
+      "first_seen": "2026-12-16"
     },
     "4009cd96dd729370": {
       "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai",
@@ -191,6 +221,16 @@
       "title_key": "dataflowin2026scalingaiinferenceresilientstreamingandopenlakehouseworkloads",
       "first_seen": "2026-12-13"
     },
+    "470c3da240f30e89": {
+      "url": "https://huggingface.co/blog/nvidia/nvidia-kumo-labs-tabular-language-prediction-model",
+      "title_key": "nvidiakumolabstabularlanguagepredictionmodelbringstabularincontextlearningtollms",
+      "first_seen": "2026-12-16"
+    },
+    "489c9e0518f433f7": {
+      "url": "https://cloud.google.com/blog/products/databases/semantic-caching-with-memorystore-for-valkey-on-google-cloud",
+      "title_key": "optimizingtokenusagewithsemanticcaching",
+      "first_seen": "2026-12-16"
+    },
     "4933b5b605dcfa5f": {
       "url": "https://azure.microsoft.com/updates?id=580100",
       "title_key": "launchedgenerallyavailableazuredatabaseforpostgresqlstorageautogrowforpremiumssdv2",
@@ -216,10 +256,40 @@
       "title_key": "hashicorp社内の開発システムとクラウドサービスへの不正アクセス検知を発表ユーザーは念のため設定や監視の強化を",
       "first_seen": "2026-12-14"
     },
+    "4bfb070363ab2a97": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-automated-evaluations-new-aws-regions",
+      "title_key": "amazonconnectcustomernowsupportsautomatedevaluationsintwonewawsregions",
+      "first_seen": "2026-12-16"
+    },
+    "4c54a2c7e8508ba1": {
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/15/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+      "title_key": "cisaaddstwoknownexploitedvulnerabilitiestocatalog",
+      "first_seen": "2026-12-16"
+    },
+    "4c5b00d89f2c84be": {
+      "url": "https://cloud.google.com/blog/products/data-analytics/build-geospatial-ai-agents-with-adk-skills-on-google-cloud",
+      "title_key": "querygooglemapsplatformgeospatialanalyticsinbigquerywithaiagentsandskills",
+      "first_seen": "2026-12-16"
+    },
+    "4e15380ee7ce05b5": {
+      "url": "https://openai.com/index/the-judgement-bubble",
+      "title_key": "thejudgementbubble",
+      "first_seen": "2026-12-16"
+    },
+    "4e8d7ac29fe69b03": {
+      "url": "https://openai.com/business/customer-stories/meesho-code-review-codex",
+      "title_key": "howmeesholetsaiclearlowriskpullrequests",
+      "first_seen": "2026-12-16"
+    },
     "4f5207c91b49e7bb": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-available-in-south-america-sao-paulo-region",
       "title_key": "awsquickisnowavailableinthesouthamericasãopauloregion",
       "first_seen": "2026-12-13"
+    },
+    "4ff36e12dea00eee": {
+      "url": "https://www.cncf.io/blog/2026/12/15/whats-on-the-agenda-in-barcelona-the-kubecon-cloudnativecon-europe-2027-schedule-is-live",
+      "title_key": "whatsontheagendainbarcelonathekubeconcloudnativeconeurope2027scheduleislive",
+      "first_seen": "2026-12-16"
     },
     "504e17942caa036e": {
       "url": "https://www.postgresql.org/about/news/introducing-pgassistant-41-and-the-first-release-of-pgassistant-auto-tune-3470",
@@ -230,6 +300,11 @@
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/critical-vulnerabilities-impacting-aspnet-and-net-framework-require-immediate-patching",
       "title_key": "criticalvulnerabilitiesimpactingaspnetandnetframeworkrequireimmediatepatching",
       "first_seen": "2026-12-13"
+    },
+    "51ce27bb50e93e35": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-local-zones-istanbul-hanoi",
+      "title_key": "amazonrdsisnowavailableinawslocalzonesinistanbulandhanoi",
+      "first_seen": "2026-12-16"
     },
     "51ea8ac2b55d746a": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-opensearch-intelligent-ingestion-domain-structured-data-s3",
@@ -311,6 +386,11 @@
       "title_key": "awsnetworkloadbalancernowsupportsquicconnectionidencryption",
       "first_seen": "2026-12-13"
     },
+    "6bd7845f00be2100": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-eks-event-notifications-eventbridge",
+      "title_key": "amazoneksnowpublishesclusterlifecycleeventstoamazoneventbridge",
+      "first_seen": "2026-12-16"
+    },
     "6e50427e7bd7879a": {
       "url": "https://www.redhat.com/en/blog/automated-red-teaming-llms",
       "title_key": "automatedredteamingforllms",
@@ -329,6 +409,11 @@
     "71dad83a913bf115": {
       "url": "https://www.publickey1.jp/blog/26/risc-visoiec.html",
       "title_key": "riscvの命令セットアーキテクチャisoiec国際標準として正式承認される",
+      "first_seen": "2026-12-16"
+    },
+    "72ecd2d3ad6652b5": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/14/cost-data-delivery-preference",
+      "title_key": "awsbillingandcostmanagementnowdeliversyourcostandusagedatasooner",
       "first_seen": "2026-12-16"
     },
     "7421282d21c4bc20": {
@@ -366,10 +451,35 @@
       "title_key": "advancecareipnursecallsystem",
       "first_seen": "2026-12-16"
     },
+    "7876f2621fe98686": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/quick-bi-migration-skill",
+      "title_key": "awsquickaddsbimigrationskillfortableauandpowerbidashboards",
+      "first_seen": "2026-12-16"
+    },
+    "7890aa23c33f1d32": {
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/from-lean-to-everyday-qa-formal-methods-for-technical-docs",
+      "title_key": "fromleantoeverydayqaformalmethodsfortechnicaldocs",
+      "first_seen": "2026-12-16"
+    },
+    "78d2a639e6f6e95e": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-healthomics-s3-requester-pays",
+      "title_key": "awshealthomicsprivateworkflowsnowsupportrequesterpaysforamazons3buckets",
+      "first_seen": "2026-12-16"
+    },
     "7cca8c43d2e1c820": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-vectors-server-access-logging",
       "title_key": "amazons3vectorsnowsupportsserveraccesslogging",
       "first_seen": "2026-12-13"
+    },
+    "7d8cfcbe7be17356": {
+      "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry",
+      "title_key": "whatsnewforgamedevelopersdirectxshadermodel610andrtxmegageometry",
+      "first_seen": "2026-12-16"
+    },
+    "7dbd8503882e5486": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/marketplace-tax-mgmt-partner-central",
+      "title_key": "awsmarketplacenowsupportssellertaxmanagementinawspartnercentral",
+      "first_seen": "2026-12-16"
     },
     "7ee4126e178fc2cf": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/network-firewall-logical-operators",
@@ -401,6 +511,11 @@
       "title_key": "howtotracemultistageaiagentworkflowswithopentelemetry",
       "first_seen": "2026-12-13"
     },
+    "8619ba16db7ee8be": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala",
+      "title_key": "awsdirectconnectannouncesnewlocationnearsantiagochile",
+      "first_seen": "2026-12-16"
+    },
     "87d64e08ad9e1ac6": {
       "url": "https://blog.cloudflare.com/introducing-cloud-workload-security",
       "title_key": "introducingcloudworkloadsecurityapolicycheckbeforecloudchanges",
@@ -409,6 +524,11 @@
     "88270f0824c67fde": {
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-11",
       "title_key": "siemenssentron7ktpac1261datamanager",
+      "first_seen": "2026-12-16"
+    },
+    "893a31f4a2c09c33": {
+      "url": "https://cloud.google.com/blog/products/networking/make-your-website-ai-crawler-ready-with-cloud-cdn",
+      "title_key": "isyourwebsiteaicrawlerreadyhowtooptimizecontentsobotscanreadit",
       "first_seen": "2026-12-16"
     },
     "8ab900543df3dcc0": {
@@ -506,6 +626,11 @@
       "title_key": "practicalstepstohardenyourcloudagainstmachinespeedaccounttakeover",
       "first_seen": "2026-12-13"
     },
+    "a1bd67d3452098ef": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
+      "title_key": "amorehelpfulcreativeagentingoogleflow",
+      "first_seen": "2026-12-16"
+    },
     "a31a550b7fe080ec": {
       "url": "https://blog.cloudflare.com/open-sourcing-infire",
       "title_key": "opensourcinginfirelessonsfrombuildinganinferenceengineinrust",
@@ -521,6 +646,11 @@
       "title_key": "amazondynamodbglobaltableswithmultiregionstrongconsistencynowsupportconvertingsingleregiontableswithdata",
       "first_seen": "2026-12-16"
     },
+    "a5047b78df6b44b6": {
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261216.html",
+      "title_key": "weeklyreportsambaに複数の脆弱性",
+      "first_seen": "2026-12-16"
+    },
     "a83e276b86e03943": {
       "url": "https://huggingface.co/blog/ibm-research/rad-tfm",
       "title_key": "buildingrobustanddomainadaptedtabularfoundationmodels",
@@ -531,14 +661,29 @@
       "title_key": "mitsubishielectricgxworks3",
       "first_seen": "2026-12-16"
     },
+    "a8a348c65e01e4f4": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ses-mail-manager-smtp-relay-logs",
+      "title_key": "amazonsesmailmanagernowlogssmtprelayrejections",
+      "first_seen": "2026-12-16"
+    },
     "a90dba7abf93bd26": {
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-03",
       "title_key": "dynonskyviewhdxefis",
       "first_seen": "2026-12-13"
     },
+    "a97f5886210b8742": {
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
+      "title_key": "howgemini4ishelpingscientistsacceleratetheirresearch",
+      "first_seen": "2026-12-16"
+    },
     "aa5e65d6468daaa0": {
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-17",
       "title_key": "siemenswibucodemeterruntime",
+      "first_seen": "2026-12-16"
+    },
+    "aaad0062b6c5af23": {
+      "url": "https://developer.nvidia.com/blog/nvidia-nemotron-3-5-decision-brings-fast-accurate-decisions-to-ai-agents",
+      "title_key": "nvidianemotron35decisionbringsfastaccuratedecisionstoaiagents",
       "first_seen": "2026-12-16"
     },
     "ab453692a3bb9dc6": {
@@ -581,6 +726,11 @@
       "title_key": "sungrowlogger1000a",
       "first_seen": "2026-12-13"
     },
+    "b6477421616f4421": {
+      "url": "https://cloud.google.com/blog/products/networking/introducing-source-based-nat-rules",
+      "title_key": "introducingsourcebasednatrulesdeterministicegressononemanagedgateway",
+      "first_seen": "2026-12-16"
+    },
     "b8a10379a6ba52e1": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer",
       "title_key": "awsiamextendsthenocostunusedaccessanalyzertoallaccountsthatdisablerolemanager",
@@ -589,6 +739,11 @@
     "b8d15c129b8995d5": {
       "url": "https://huggingface.co/blog/phonon-small",
       "title_key": "phonongetssmalleropensourcingthreetexttospeechmodelsfrom12mbto22mb",
+      "first_seen": "2026-12-16"
+    },
+    "b911487498c2fafa": {
+      "url": "https://cloud.google.com/blog/products/media-entertainment/same-gpus-27x-faster-how-snap-accelerated-recommendation-rl-with-gke",
+      "title_key": "howsnapcutreinforcementlearningtime27xongkewiththesamegpus",
       "first_seen": "2026-12-16"
     },
     "b966c4ff111bad54": {
@@ -641,6 +796,11 @@
       "title_key": "introducinggpt63astra",
       "first_seen": "2026-12-13"
     },
+    "c7ea98d414458759": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-service-availability-updates",
+      "title_key": "awsserviceavailabilityupdates",
+      "first_seen": "2026-12-16"
+    },
     "c898c4823ecbdd5b": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions",
       "title_key": "amazons3expressonezoneisnowavailablein6additionalawsregions",
@@ -686,15 +846,35 @@
       "title_key": "servemoreshoppersatoncescaleyourretailaiassistantwithnvidianemotron",
       "first_seen": "2026-12-13"
     },
+    "cfbe1da374f486a3": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream",
+      "title_key": "amazonconnectcustomernowprovidesaneventstreamforagenttimeoffevents",
+      "first_seen": "2026-12-16"
+    },
     "d38b64296c7190bd": {
       "url": "https://cloud.google.com/blog/topics/inside-google-cloud/whats-new-google-cloud",
       "title_key": "whatsnewwithgooglecloud",
       "first_seen": "2026-12-13"
     },
+    "d4f45a687246b543": {
+      "url": "https://kubernetes.io/blog/2026/12/15/sorona-statement",
+      "title_key": "jointstatementonsoronaxyzandvulnerabilitydisclosures",
+      "first_seen": "2026-12-16"
+    },
+    "d75e69e6bc6184f3": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api",
+      "title_key": "amazonconnectcustomernowprovidesapistomanageagenttimeoffrequestsandbalances",
+      "first_seen": "2026-12-16"
+    },
     "d84a02b6fe9592f3": {
       "url": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live",
       "title_key": "searchliveaddsnewvisualresponsesforyourvoiceconversations",
       "first_seen": "2026-12-13"
+    },
+    "d94f009050302e29": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock",
+      "title_key": "awscostcategoriesnowsupportsamazonbedrockproductattributes",
+      "first_seen": "2026-12-16"
     },
     "db0dc8bb8f489155": {
       "url": "https://openai.com/index/meet-skydive",
@@ -705,6 +885,11 @@
       "url": "https://www.jpcert.or.jp/at/2026/at260039.html",
       "title_key": "注意喚起netframeworkにおけるリモートコード実行が可能な脆弱性cve2026142748に関する注意喚起更新",
       "first_seen": "2026-12-13"
+    },
+    "dc23c662b3a66b48": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us",
+      "title_key": "amazonopensearchservicemultiregionfailoverexpandstotheawsgovcloudusregions",
+      "first_seen": "2026-12-16"
     },
     "dc2b27ca8faded0f": {
       "url": "https://www.cisa.gov/news-events/alerts/2026/12/10/cisa-adds-four-known-exploited-vulnerabilities-catalog",
@@ -731,9 +916,19 @@
       "title_key": "howmozillausedgpt6cybertofind146firefoxbugs",
       "first_seen": "2026-12-13"
     },
+    "e86aae62215a24bc": {
+      "url": "https://openai.com/index/dynamic-weird-machine-programming",
+      "title_key": "dynamicweirdmachineprogramming",
+      "first_seen": "2026-12-16"
+    },
     "e9626c0892ffaa68": {
       "url": "https://duckdb.org/2026/12/15/accessmrf-browser-healthcare-prices.html",
       "title_key": "makinghealthcarepricingdataaccessibleinthebrowser",
+      "first_seen": "2026-12-16"
+    },
+    "ebeb5557610f3065": {
+      "url": "https://cloud.google.com/blog/topics/developers-practitioners/run-langgraph-claude-agent-sdk-agents-with-agents-cli",
+      "title_key": "runninglanggraphclaudeagentsdkandcustomhookswithagentscli",
       "first_seen": "2026-12-16"
     },
     "ed1092dd511a2f6c": {
@@ -804,6 +999,16 @@
     "fd0ce331fe525c10": {
       "url": "https://www.cncf.io/blog/2026/12/14/prompt-injection-evals-six-models-one-boundary-nothing-left-the-company",
       "title_key": "promptinjectionevalssixmodelsoneboundarynothingleftthecompany",
+      "first_seen": "2026-12-16"
+    },
+    "fe10309f11f61b9b": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris",
+      "title_key": "amazonbedrocknowsupportsclaudehaiku55throughindiageographiccrossregioninference",
+      "first_seen": "2026-12-16"
+    },
+    "ffa5412d695a21c6": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall",
+      "title_key": "amazonvpcflowlogsaddssupportforawstransitgatewaynatroutingpolicyandfirewallcontext",
       "first_seen": "2026-12-16"
     }
   }
