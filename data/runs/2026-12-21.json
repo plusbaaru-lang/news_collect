@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-21",
+  "generated_at": "2026-12-21T00:55:46.074660+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "9ce692e1324d59fa",
+      "url": "https://blog.apnic.net/2026/12/21/does-your-internet-speed-depend-on-who-you-are",
+      "title": "Does your Internet speed depend on who you are?",
+      "summary": "Guest Post: The Internet now underpins how people communicate, work, learn, and access basic services, which is exactly why it matters when broadband quality falls short. Yet most conversations about the digital divide happen at a scale too coarse to be useful.",
+      "published": "2026-12-21T00:01:02Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "aca0825c914dba8a",
+      "url": "https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html",
+      "title": "「State of Java Script 2026」発表。AIがコーディングする時代にフレームワークを選択する意味が薄れてきたのか？",
+      "summary": "JavaScriptに興味を持つ世界中のIT技術者約2627人が回答したアンケートの結果をまとめた「State of JavaScript 2026」が公開されました。 State of JavaScriptは、JavaScriptに関する...",
+      "published": "2026-12-20T15:34:00Z",
+      "source_id": "publickey",
+      "source_name": "Publickey",
+      "category": "cloud",
+      "reliability": "media"
+    },
+    {
+      "id": "b486040c0e7d3b81",
+      "url": "https://www.publickey1.jp/blog/26/ipa_2.html",
+      "title": "IPA、年末年始の長期休暇期間におけるセキュリティ対策について「対応方針や手順をあらかじめ定めるよう準備を」、企業の経営者らに警鐘",
+      "summary": "経済産業省所管のIT政策実施機関であるIPA（独立行政法人 情報処理機構）は、年末年始の長期休暇における企業などのセキュリティ対策について、あらかじめ万全な準備をするように企業経営者らへの案内を発表しました。 ここ最近、GMOインターネット...",
+      "published": "2026-12-20T15:29:42Z",
+      "source_id": "publickey",
+      "source_name": "Publickey",
+      "category": "cloud",
+      "reliability": "media"
+    }
+  ]
+}

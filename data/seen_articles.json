@@ -1141,6 +1141,11 @@
       "title_key": "whatartiststaughtusaboutcreativetoolsin2026",
       "first_seen": "2026-12-18"
     },
+    "9ce692e1324d59fa": {
+      "url": "https://blog.apnic.net/2026/12/21/does-your-internet-speed-depend-on-who-you-are",
+      "title_key": "doesyourinternetspeeddependonwhoyouare",
+      "first_seen": "2026-12-21"
+    },
     "9e43816306499c94": {
       "url": "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework",
       "title_key": "fromedgeappliancestofilelesswindowsresidencyplumecastledeploysflashhillbootkitandcoldstartmemoryonlyframework",
@@ -1281,6 +1286,11 @@
       "title_key": "amazonauroradsqlnowsupportssavepoints",
       "first_seen": "2026-12-17"
     },
+    "aca0825c914dba8a": {
+      "url": "https://www.publickey1.jp/blog/26/state_of_java_script_2026ai.html",
+      "title_key": "stateofjavascript2026発表aiがコーディングする時代にフレームワークを選択する意味が薄れてきたのか",
+      "first_seen": "2026-12-21"
+    },
     "ad08b7ce75ddff06": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-uxc-aws-regions-aws-govcloud-us",
       "title_key": "awsuserexperiencecustomizationisnowavailableintheawsgovcloudusregions",
@@ -1335,6 +1345,11 @@
       "url": "https://cloud.google.com/blog/products/identity-security/advancing-sovereign-hyperscaler-innovation-in-germany",
       "title_key": "advancingsovereignhyperscalerinnovationingermany",
       "first_seen": "2026-12-17"
+    },
+    "b486040c0e7d3b81": {
+      "url": "https://www.publickey1.jp/blog/26/ipa_2.html",
+      "title_key": "ipa年末年始の長期休暇期間におけるセキュリティ対策について対応方針や手順をあらかじめ定めるよう準備を企業の経営者らに警鐘",
+      "first_seen": "2026-12-21"
     },
     "b4b78b6e7bfcee29": {
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-344-04",
