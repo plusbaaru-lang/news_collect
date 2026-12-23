@@ -1,0 +1,261 @@
+{
+  "date": "2026-12-23",
+  "generated_at": "2026-12-23T01:58:00.541482+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "6d6f4cc81bc664d9",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening",
+      "title": "AWS Account Management now supports self-service account reopening",
+      "summary": "Today, AWS Account Management announces self-service account reopening for AWS accounts. You can now reopen a standalone, management, or member account that you closed yourself, during the post-closure period. Previously, you needed to contact AWS Support to reopen a closed account. To reopen an account, sign in as the root user and choose Reopen account on the Account page of the AWS Management Console. If the account has a linked AWS GovCloud (US) account, the AWS GovCloud (US) account also r…",
+      "published": "2026-12-23T00:49:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "53b5dc266e489400",
+      "url": "https://www.jpcert.or.jp/wr/2026/wr261223.html",
+      "title": "Weekly Report: Google Chromeに複数の脆弱性",
+      "summary": "Google Chromeに複数の脆弱性",
+      "published": "2026-12-23T00:10:00Z",
+      "source_id": "jpcert",
+      "source_name": "JPCERT/CC",
+      "category": "security",
+      "reliability": "official"
+    },
+    {
+      "id": "4831b48018bc1dbc",
+      "url": "https://blog.apnic.net/2026/12/23/three-of-the-best-how-to-9",
+      "title": "Three of the best: ‘How to…’",
+      "summary": "Not every post needs to change how you think about the Internet. Some just help you get the job done. These three are practical guides worth keeping close at hand.",
+      "published": "2026-12-22T22:45:00Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "d3de2dde974b082d",
+      "url": "https://blog.cloudflare.com/autonomous-waf",
+      "title": "Introducing Autonomous WAF: The attack is in the pattern",
+      "summary": "AI agents probe applications with requests that look harmless one at a time. Autonomous WAF watches how a zone's traffic behaves over minutes, spots attack campaigns and anomalies, and recommends a rule to stop them. It’s available in closed beta and will be an optional feature of Cloudflare WAF.",
+      "published": "2026-12-22T20:50:57Z",
+      "source_id": "cloudflare-blog",
+      "source_name": "Cloudflare Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "00304b87b19de95d",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-tables-direct-streaming-ingestion-additional-regions",
+      "title": "Amazon S3 Tables now support writing rows directly into Apache Iceberg tables in 9 additional AWS Regions",
+      "summary": "You can now stream rows directly into Apache Iceberg tables in Amazon S3 Tables in 9 additional AWS Regions: US West (N. California), Canada (Central), Asia Pacific (Hong Kong, Hyderabad, Malaysia, Osaka, Thailand), and Europe (Milan, Spain). With direct streaming ingestion, your applications, devices, and services can write rows to Iceberg tables with a single API call, without running ingestion infrastructure. For workloads that require near real-time data freshness, the PutRows API can lower…",
+      "published": "2026-12-22T20:00:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "cc8488e7ac4bb222",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-shared-branding",
+      "title": "Amazon Cognito now supports shared managed login branding",
+      "summary": "Amazon Cognito now supports assigning one managed login branding style and one set of terms documents to multiple application clients (app clients) in a user pool. Amazon Cognito helps you add sign-up, sign-in, and access control to your web applications, mobile applications, and AI agents. Managed login gives you ready-to-use authentication pages that Cognito hosts and secures, and you can customize them to match your application without building your own UI. Previously, each style and each se…",
+      "published": "2026-12-22T19:00:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "485b3725f878d0a2",
+      "url": "https://openai.com/index/chatgpt-financial-services-updates",
+      "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
+      "summary": "Explore the new ChatGPT for Financial Services with GPT-6.3 Astra: stronger financial reasoning, improved financial search, company screening tools, and expanded financial data.",
+      "published": "2026-12-22T19:00:00Z",
+      "source_id": "openai-news",
+      "source_name": "OpenAI News",
+      "category": "ai",
+      "reliability": "official"
+    },
+    {
+      "id": "b7535667cc3d5072",
+      "url": "https://kubernetes.io/blog/2026/12/22/kubernetes-v1-38-seccomp-profiles-from-oci-registries-alpha",
+      "title": "Kubernetes v1.38: Seccomp profiles from OCI registries (alpha)",
+      "summary": "A seccomp profile restricts which system calls a container can make. Kubernetes v1.38 lets a Pod pull its seccomp profile from an OCI registry, the same way it pulls its container images. With the alpha SecurityProfileOCI feature gate enabled, you set the type of the seccompProfile to OCI and point oci.ref at a profile that you published to a registry. The container runtime merges the pulled profile with a base profile on the node, so a profile from a registry can make a workload stricter, but…",
+      "published": "2026-12-22T18:30:00Z",
+      "source_id": "kubernetes-blog",
+      "source_name": "Kubernetes Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "183ab94cf7e30ed4",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn",
+      "title": "How we built UDP flood protection for Cloudflare Realtime",
+      "summary": "Cloudflare Realtime powers global, high-performance real-time products. After a traffic burst caused an incident in 2025, we built our own anti-DoS protection using eBPF socket filters at the edge.",
+      "published": "2026-12-22T18:28:16Z",
+      "source_id": "cloudflare-blog",
+      "source_name": "Cloudflare Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "dc9f2cfbd8cb2a50",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-s3-files-european-sovereign-cloud",
+      "title": "Amazon S3 Files is now available in the AWS European Sovereign Cloud",
+      "summary": "Amazon S3 Files is now available in the AWS European Sovereign Cloud. S3 Files delivers a shared file system that connects any AWS compute resource directly with your data in Amazon S3. That means file-based applications, agents, and teams can now access and work with your S3 data as a file system using the tools they already depend on. Built using Amazon EFS, S3 Files gives you the performance and simplicity of a file system with the scalability, durability, and cost-effectiveness of S3. For a…",
+      "published": "2026-12-22T18:24:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "f956ba8ff4f6aa6c",
+      "url": "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks",
+      "title": "Lessons from the front lines: Defending against AI-powered cyber attacks",
+      "summary": "Incident response calls have jumped 3,000% since December 1 as attackers deploy agentic frameworks against non-production sites, APIs, and stolen tokens. Here is how those attacks unfold and how to block them.",
+      "published": "2026-12-22T17:10:18Z",
+      "source_id": "cloudflare-blog",
+      "source_name": "Cloudflare Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "b6aee73f3df8beb0",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-postgresql-extended-support",
+      "title": "Amazon RDS for PostgreSQL announces Extended Support minor versions 13.23-rds.20261112 ,12.22-rds.20261113, and 11.22-rds.20261202",
+      "summary": "Amazon Relational Database Service (RDS) for PostgreSQL announces Amazon RDS Extended Support minor versions 13.23-rds.20261112 ,12.22-rds.20261113, and 11.22-rds.20261202. Amazon RDS Extended Support provides up to three additional years of fixes for critical Common Vulnerabilities and Exposures (CVE) and bugs beyond a major version's end of standard support date, giving you more time to upgrade to a new major version. You can upgrade your database using Amazon RDS Blue/Green Deployments , in-…",
+      "published": "2026-12-22T17:00:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "bcb138e2775990be",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "summary": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "published": "2026-12-22T12:00:00Z",
+      "source_id": "openai-news",
+      "source_name": "OpenAI News",
+      "category": "ai",
+      "reliability": "official"
+    },
+    {
+      "id": "5b45cdaef5ced5da",
+      "url": "https://www.cncf.io/blog/2026/12/22/kubecon-cloudnativecon-north-america-2026-observability-notes-from-a-13000-kilometer-journey-to-salt-lake-city",
+      "title": "KubeCon + CloudNativeCon North America 2026: Observability notes from a 13,000-Kilometer journey to Salt Lake City",
+      "summary": "Team tracks to Salt Lake City KubeCon + CloudNativeCon North America 2026 brought the community back to Salt Lake City. It was my first trip to North America, and after a 15-hour flight, I joined my...",
+      "published": "2026-12-22T12:00:00Z",
+      "source_id": "cncf-blog",
+      "source_name": "CNCF Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "d238e61d1eb365f7",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server",
+      "title": "Amazon RDS Custom now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
+      "summary": "Amazon Relational Database Service (Amazon RDS) Custom for SQL Server now supports the latest Cumulative Updates (CU) and General Distribution Release (GDR) updates for Microsoft SQL Server. This release includes support for SQL Server 2019 CU32+GDR KB5132745 (RDS version 15.00.4510.2.v1) and SQL Server 2022 CU27+GDR KB5129300 (RDS version 16.00.4315.2.v1). For additional information on the improvements and fixes included in these updates, see Microsoft documentation for KB5132745 and KB5129300…",
+      "published": "2026-12-22T08:30:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "8c715e479368c124",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email",
+      "title": "AWS Organizations now protects primary email with multi-party approval",
+      "summary": "AWS Organizations now supports Multi-party approval for changes to the primary email address of your organizations’s management account. Until now, only the root user could change this email address, so whoever held the root user credentials could change it alone. With this launch, customers can initiate the change of the primary email address from the root user or IAM role with the appropriate permissions, configure an approval team of AWS IAM Identity Center users, and require multiple approv…",
+      "published": "2026-12-22T08:00:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "51c7fd88f0c74cbe",
+      "url": "https://blog.apnic.net/2026/12/22/itu-pp-26-outcomes-for-the-internet-technical-community",
+      "title": "ITU PP-26: Outcomes for the Internet technical community",
+      "summary": "PP-26 recognized RIRs and multistakeholder participation more strongly. APNIC helped shape the IPv6 negotiations, keeping current technical roles in place while building closer ties with governments.",
+      "published": "2026-12-22T07:35:16Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "1fcad30fa6f8001a",
+      "url": "https://www.jpcert.or.jp/at/2026/at260042.html",
+      "title": "注意喚起: Movable Typeにおける複数の脆弱性（CVE-2026-139968、CVE-2026-144980、CVE-2026-150519、CVE-2026-154040）に関する注意喚起 (公開)",
+      "summary": "",
+      "published": "2026-12-22T06:58:00Z",
+      "source_id": "jpcert",
+      "source_name": "JPCERT/CC",
+      "category": "security",
+      "reliability": "official"
+    },
+    {
+      "id": "f0d10c2831494cc6",
+      "url": "https://openai.com/index/opening-an-openai-office-in-canada",
+      "title": "Opening an OpenAI Office in Canada",
+      "summary": "OpenAI is opening an office in Toronto and hiring locally. See how Canadian companies use AI to manage inventory and review financial documents.",
+      "published": "2026-12-22T00:00:00Z",
+      "source_id": "openai-news",
+      "source_name": "OpenAI News",
+      "category": "ai",
+      "reliability": "official"
+    },
+    {
+      "id": "cfc7b7575e571d45",
+      "url": "https://www.redhat.com/en/blog/serving-trillions-tokens-week-red-hat-ai",
+      "title": "Serving trillions of tokens a week: Building, deploying, and managing a distributed inference platform with Red Hat AI",
+      "summary": "As enterprises look for ways to contain rising inference bills, Red Hat Global Engineering cut our effective token spend by 40% to 70% by serving open-weight models on our own Red Hat AI platform. Curvebender—a self-managed Engineering Model-as-a-Service (EnMaaS) platform managed in partnership with IBM Research—uses Praxis AI gateway to give engineers a single key to access both commercial and open-weight models, and llm-d to serve the platform’s self-hosted models at scale. Just 4 weeks after…",
+      "published": "2026-12-22T00:00:00Z",
+      "source_id": "redhat-blog",
+      "source_name": "Red Hat Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "a83c943958c21605",
+      "url": "https://www.redhat.com/en/blog/when-hardware-lead-times-stall-your-roadmap-how-red-hat-openshift-cloud-services-keep-projects-moving",
+      "title": "How hybrid cloud helps overcome hardware procurement delays",
+      "summary": "Do you have projects blocked by hardware lead times or refresh delays?If the answer is yes, you are not alone. The explosive boom in AI has triggered global hardware shortages, leaving IT leaders facing volatile pricing and procurement timelines measured in months, not weeks. In many channels, server RAM lead times have stretched beyond 40 weeks. Commercial server list prices climbed roughly 15–20% in early 2026 as memory and flash claimed a larger share of the bill of materials. Analysts descr…",
+      "published": "2026-12-22T00:00:00Z",
+      "source_id": "redhat-blog",
+      "source_name": "Red Hat Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "2919a7c003440301",
+      "url": "https://duckdb.org/2026/12/22/ziran-adi-duckdb.html",
+      "title": "From Spreadsheets to Decision Intelligence: Building Ziran ADI with DuckDB",
+      "summary": "[Marco Zara](https://www.linkedin.com/in/marco-zara-7b852a89/) observed a gap between spreadsheet tools and expensive enterprise analytics platforms. He built [Ziran ADI](https://www.dataziran.com/), a desktop application that lets business analysts move from raw data to actionable decisions in a single interface. DuckDB provides the data preparation and statistical engine beneath the surface.",
+      "published": "2026-12-22T00:00:00Z",
+      "source_id": "duckdb-blog",
+      "source_name": "DuckDB Blog",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "4d5e4d9f8745bd23",
+      "url": "https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html",
+      "title": "Amazon Aurora DSQL、ナノ秒単位で時刻指定できる「ポイントインタイムリカバリ」が利用可能に",
+      "summary": "Amazon Web Services（AWS）は、事実上制限のないスケーラブルなPostgreSQL互換の大規模分散データベースをサーバレスで提供する「Amazon Aurora DSQL」の新機能として、ナノ秒単位で時刻を指定できるポイ...",
+      "published": "2026-12-22T15:27:01Z",
+      "source_id": "publickey",
+      "source_name": "Publickey",
+      "category": "cloud",
+      "reliability": "media"
+    }
+  ]
+}
