@@ -241,6 +241,11 @@
       "title_key": "changestothepostgresqlminorreleaseschedule",
       "first_seen": "2026-12-13"
     },
+    "1f1c8fcf70e3fe4a": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server",
+      "title_key": "amazonrdsnowsupportsthelatestcumulativeupdateandgdrupdatesformicrosoftsqlserver",
+      "first_seen": "2026-12-25"
+    },
     "1f4b190db20cfdd0": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-experience-four-new-regions",
       "title_key": "newawsexperiencenowplacesbuildersinfouradditionalawsregions",
@@ -721,6 +726,11 @@
       "title_key": "reduceyouraispendandacceleratecodingagentdevelopmentwithspannergraph",
       "first_seen": "2026-12-19"
     },
+    "5520912faf8f05b1": {
+      "url": "https://www.publickey1.jp/blog/26/2026publickey_10.html",
+      "title_key": "2026年にpublickeyでよく読まれた記事はどれ年間人気記事トップ10発表",
+      "first_seen": "2026-12-25"
+    },
     "55ee01a1e10b3777": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-deadline-cloud-now-supports-comfyui",
       "title_key": "awsdeadlinecloudnowsupportscomfyui",
@@ -895,6 +905,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption",
       "title_key": "awsnetworkloadbalancernowsupportsquicconnectionidencryption",
       "first_seen": "2026-12-13"
+    },
+    "6a0e5ecf18a369bf": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london",
+      "title_key": "amazonec2m8ainstancesnowavailableintheeuropelondonregion",
+      "first_seen": "2026-12-25"
     },
     "6b538885d3ab8ba8": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing",
@@ -1390,6 +1405,11 @@
       "url": "https://cloud.google.com/blog/products/business-intelligence/looker-governed-metrics-for-the-data-agent-in-chatgpt-work",
       "title_key": "lookerbringsgovernedbusinessmetricstothedataagentinchatgptwork",
       "first_seen": "2026-12-19"
+    },
+    "9abdf70ee6ec97c7": {
+      "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas",
+      "title_key": "howtobuildyourowndbaas",
+      "first_seen": "2026-12-25"
     },
     "9bd8c5d3d39f27fc": {
       "url": "https://www.cncf.io/blog/2026/12/14/what-carries-over-from-nginx-to-gateway-api-and-what-comes-next",
