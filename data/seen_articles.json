@@ -316,6 +316,11 @@
       "title_key": "kubernetesv138workloadawareschedulingcoreisnowbeta",
       "first_seen": "2026-12-18"
     },
+    "268d7cd4a5e04815": {
+      "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm",
+      "title_key": "whencanyouretireasigningalgorithm",
+      "first_seen": "2026-12-26"
+    },
     "2919a7c003440301": {
       "url": "https://duckdb.org/2026/12/22/ziran-adi-duckdb.html",
       "title_key": "fromspreadsheetstodecisionintelligencebuildingziranadiwithduckdb",
@@ -755,6 +760,11 @@
       "url": "https://blog.cloudflare.com/scaling-artifacts-to-40-million-repos",
       "title_key": "whatwelearnedfromscalinggitto40millionreposin3months",
       "first_seen": "2026-12-13"
+    },
+    "595e07d77872a717": {
+      "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt",
+      "title_key": "whenopentelemetrycontextsurvivesamessagebrokerandwhenitdoesnt",
+      "first_seen": "2026-12-26"
     },
     "59a3bc9939b05d6b": {
       "url": "https://openai.com/index/introducing-gpt-live-1-2",

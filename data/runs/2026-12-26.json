@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-26",
+  "generated_at": "2026-12-26T02:03:50.461789+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "268d7cd4a5e04815",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-can-you-retire-a-signing-algorithm",
+      "title": "When can you retire a signing algorithm?",
+      "summary": "A path to cryptoagility with SPIRE If you maintain a software library, you probably know when you last shipped a security fix. It’s usually harder to say when the last application that depends on your library...",
+      "published": "2026-12-25T12:30:00Z",
+      "source_id": "cncf-blog",
+      "source_name": "CNCF Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "595e07d77872a717",
+      "url": "https://www.cncf.io/blog/2026/12/25/when-opentelemetry-context-survives-a-message-broker-and-when-it-doesnt",
+      "title": "When OpenTelemetry context survives a message broker, and when it doesn’t",
+      "summary": "A request comes in over HTTP, a service publishes a message to Kafka, and another service picks it up. Both services create spans and nothing logs an error. But the consumer’s spans are in a different...",
+      "published": "2026-12-25T12:00:00Z",
+      "source_id": "cncf-blog",
+      "source_name": "CNCF Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    }
+  ]
+}
