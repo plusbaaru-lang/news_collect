@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T01:57:24.750797+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "7d72e94ed7e26c29",
+      "url": "https://blog.apnic.net/2026/12/28/three-of-the-best-rpki-7",
+      "title": "Three of the best: RPKI",
+      "summary": "RPKI is now old enough to be examined rather than promoted. These three posts look at what it does to the routing system, who keeps it running, and what happens when the weak link is a person rather than a protocol.",
+      "published": "2026-12-27T22:45:00Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    }
+  ]
+}

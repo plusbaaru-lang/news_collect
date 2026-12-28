@@ -1111,6 +1111,11 @@
       "title_key": "kubernetesv138abetterwaytoconfigurefileownerofvolumefiles",
       "first_seen": "2026-12-19"
     },
+    "7d72e94ed7e26c29": {
+      "url": "https://blog.apnic.net/2026/12/28/three-of-the-best-rpki-7",
+      "title_key": "threeofthebestrpki",
+      "first_seen": "2026-12-28"
+    },
     "7d8cfcbe7be17356": {
       "url": "https://developer.nvidia.com/blog/whats-new-for-game-developers-directx-shader-model-6-10-and-rtx-mega-geometry",
       "title_key": "whatsnewforgamedevelopersdirectxshadermodel610andrtxmegageometry",
