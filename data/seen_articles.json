@@ -51,6 +51,11 @@
       "title_key": "fridayfivedecember252026redhat",
       "first_seen": "2026-12-24"
     },
+    "041eb5e31fb65f10": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain",
+      "title_key": "awsiotcorenowsupportsp384servercertificatesforcustomdomains",
+      "first_seen": "2026-12-29"
+    },
     "046fc6aa7fd4d727": {
       "url": "https://developer.nvidia.com/blog/controlling-and-tracing-durable-simulation-agents-with-nvidia-openshell-and-nvidia-nemo-relay",
       "title_key": "controllingandtracingdurablesimulationagentswithopenshellandnvidianemorelay",
@@ -110,6 +115,11 @@
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-349-04",
       "title_key": "schneiderelectricmodiconpacdriveecostruxuremicrogridbatteryenergystoragesystem",
       "first_seen": "2026-12-16"
+    },
+    "0ee058acff572645": {
+      "url": "https://azure.microsoft.com/updates?id=583246",
+      "title_key": "inpreviewpublicpreviewoneclickupgradetohyperscale",
+      "first_seen": "2026-12-29"
     },
     "0ee5286144cd1bf3": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/connect-customer-persist-flow-attributes",
@@ -301,6 +311,11 @@
       "title_key": "deployingbootableimagesinthecloudwithimagebuilderforredhatenterpriselinux103",
       "first_seen": "2026-12-18"
     },
+    "253932536ab08d33": {
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog",
+      "title_key": "cisaaddsthreeknownexploitedvulnerabilitiestocatalog",
+      "first_seen": "2026-12-29"
+    },
     "26040c66e29ca444": {
       "url": "https://huggingface.co/blog/allenai/molmo3-vllm",
       "title_key": "addingsegmentationandtextfreepointingtovllmformolmo3",
@@ -325,6 +340,11 @@
       "url": "https://duckdb.org/2026/12/22/ziran-adi-duckdb.html",
       "title_key": "fromspreadsheetstodecisionintelligencebuildingziranadiwithduckdb",
       "first_seen": "2026-12-23"
+    },
+    "2962f1a0774c099d": {
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
+      "title_key": "6waystosticktoyour2027resolutionswithsearch",
+      "first_seen": "2026-12-29"
     },
     "297804c941d40c1c": {
       "url": "https://openai.com/index/enterprise-ai-in-2027",
@@ -921,6 +941,11 @@
       "title_key": "amazonec2m8ainstancesnowavailableintheeuropelondonregion",
       "first_seen": "2026-12-25"
     },
+    "6a9d57992c4f4128": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west",
+      "title_key": "awsquickbringsflowsautomationresearchupgradedagentsandanewwebexperiencetoawsgovclouduswest",
+      "first_seen": "2026-12-29"
+    },
     "6b538885d3ab8ba8": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-ram-sharing",
       "title_key": "amazonsagemakeraiflexibletrainingplansnowsupportcrossaccountsharingwithawsram",
@@ -940,6 +965,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-account-management-self-service-reopening",
       "title_key": "awsaccountmanagementnowsupportsselfserviceaccountreopening",
       "first_seen": "2026-12-23"
+    },
+    "6da353593dcbaf4c": {
+      "url": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners",
+      "title_key": "celebratingourgoogleintelligentendpointschampionsandpartners",
+      "first_seen": "2026-12-29"
     },
     "6e50427e7bd7879a": {
       "url": "https://www.redhat.com/en/blog/automated-red-teaming-llms",
@@ -1361,6 +1391,11 @@
       "title_key": "buildandquerylookerfromantigravity",
       "first_seen": "2026-12-13"
     },
+    "94bdbea82cc6d0d9": {
+      "url": "https://blog.apnic.net/2026/12/29/three-of-the-best-post-quantum-cryptography",
+      "title_key": "threeofthebestpostquantumcryptography",
+      "first_seen": "2026-12-29"
+    },
     "960dc2c9e5e63b70": {
       "url": "https://www.publickey1.jp/blog/26/hashicorphcp_terraform.html",
       "title_key": "hashicorpのhcpterraformサービス停止からようやく回復提供ソフトウェアについても問題ないと",
@@ -1631,6 +1666,11 @@
       "title_key": "awsuserexperiencecustomizationisnowavailableintheawsgovcloudusregions",
       "first_seen": "2026-12-18"
     },
+    "ad7ae4e5ef5f9401": {
+      "url": "https://duckdb.org/2026/12/29/duckdb-korea-community-roadmap-2027.html",
+      "title_key": "scalingtheduckdbkoreacommunityin2027weeklymeetupsquarterlyworkshopsandsemiannualconferences",
+      "first_seen": "2026-12-29"
+    },
     "aef799911ce974c4": {
       "url": "https://developer.nvidia.com/blog/develop-nvidia-optix-applications-faster-with-mockoptix",
       "title_key": "developnvidiaoptixapplicationsfasterwithmockoptix",
@@ -1870,6 +1910,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-crossorgdelegationaccess",
       "title_key": "awsidentityandaccessmanagementlaunchescrossorganizationdelegationandaccess",
       "first_seen": "2026-12-17"
+    },
+    "c7c3a3f9dd3e9f76": {
+      "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api",
+      "title_key": "policyascodeformultitenantaiinferencewithkyvernoandthegatewayapi",
+      "first_seen": "2026-12-29"
     },
     "c7ea98d414458759": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-service-availability-updates",

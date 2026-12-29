@@ -1,0 +1,96 @@
+{
+  "date": "2026-12-29",
+  "generated_at": "2026-12-29T04:08:15.916140+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "ad7ae4e5ef5f9401",
+      "url": "https://duckdb.org/2026/12/29/duckdb-korea-community-roadmap-2027.html",
+      "title": "Scaling the DuckDB Korea Community in 2027: Weekly Meetups, Quarterly Workshops, and Semi-Annual Conferences",
+      "summary": "The DuckDB Korea User Group Community is expanding its program in 2027, with weekly online meetups starting on January 30, quarterly in-person workshops in Seoul, and two hybrid technical conferences in May and November.",
+      "published": "2026-12-29T00:00:00Z",
+      "source_id": "duckdb-blog",
+      "source_name": "DuckDB Blog",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "94bdbea82cc6d0d9",
+      "url": "https://blog.apnic.net/2026/12/29/three-of-the-best-post-quantum-cryptography",
+      "title": "Three of the best: Post-quantum cryptography",
+      "summary": "In 2026, PQC moved closer to real networks and started appearing in DNSSEC, TLS handshakes, and vendor pilots. These three posts examine what that means for operators.",
+      "published": "2026-12-28T22:45:00Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "041eb5e31fb65f10",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain",
+      "title": "AWS IoT Core now supports P-384 server certificates for custom domains",
+      "summary": "AWS IoT Core now supports server certificates that use the Elliptic Curve Digital Signature Algorithm (ECDSA) P-384 keys for custom domains . With custom domains, your devices connect to AWS IoT Core through a domain name you own, using a server certificate you provide. P-384 certificates improve the security posture of your custom domains, helping you better protect device connections and meet security and compliance requirements that call for P-384. When your devices or other clients connect…",
+      "published": "2026-12-28T18:31:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "0ee058acff572645",
+      "url": "https://azure.microsoft.com/updates?id=583246",
+      "title": "[In preview] Public Preview: One click upgrade to Hyperscale",
+      "summary": "The new upgrade to Azure SQL Database Hyperscale experience in SQL Server Management Studio (SSMS) provides an integrated, end-to-end path to modernize SQL Server databases to Azure. Directly from SSMS, you can assess your databases for Hyperscale readine",
+      "published": "2026-12-28T16:59:02Z",
+      "source_id": "azure-updates",
+      "source_name": "Azure Updates",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "2962f1a0774c099d",
+      "url": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027",
+      "title": "6 ways to stick to your 2027 resolutions with Search",
+      "summary": "Animation with varying color backgrounds and \"2027\". Instead of the 0 there are different products, one at a time, and a Google search bar over each product",
+      "published": "2026-12-28T16:00:00Z",
+      "source_id": "google-ai-blog",
+      "source_name": "Google AI Blog",
+      "category": "ai",
+      "reliability": "official"
+    },
+    {
+      "id": "6a9d57992c4f4128",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west",
+      "title": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West)",
+      "summary": "AWS Quick Flows, research, and upgraded chat agents are now available in the AWS GovCloud (US-West) Region. This launch builds on the dashboards, chat agents, and data Q&A that Quick customers in AWS GovCloud (US-West) already use. With Flows, you describe a process in chat and Quick builds an automation you can run on demand or on a schedule. Research turns a single question into an in-depth report with citations drawn from many sources. Chat agents can now work together on complex tasks, appl…",
+      "published": "2026-12-28T15:00:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "c7c3a3f9dd3e9f76",
+      "url": "https://www.cncf.io/blog/2026/12/28/policy-as-code-for-multi-tenant-ai-inference-with-kyverno-and-the-gateway-api",
+      "title": "Policy as code for multi-tenant AI inference with Kyverno and the Gateway API",
+      "summary": "Platform teams run AI models on shared Kubernetes clusters. With the Gateway API Inference Extension, a team routes traffic to a model the same way it routes traffic to any other backend: an HTTPRoute points at...",
+      "published": "2026-12-28T12:00:00Z",
+      "source_id": "cncf-blog",
+      "source_name": "CNCF Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "6da353593dcbaf4c",
+      "url": "https://cloud.google.com/blog/products/chrome-enterprise/celebrating-our-google-intelligent-endpoints-champions-and-partners",
+      "title": "Celebrating our Google Intelligent Endpoints Champions and Partners",
+      "summary": "Organizations around the world are redefining modern work, security, and productivity with Google Intelligent Endpoints . From safeguarding sensitive data in heavily regulated industries to mobilizing frontline workforces at scale, our enterprise customers and partners are constantly pushing boundaries. Together, we are building solutions and devices that aren’t just improving daily workflows, they’re setting new standards for entire industries. Read on to learn about the customers and partners…",
+      "published": "2026-12-28T08:00:00Z",
+      "source_id": "google-cloud-blog",
+      "source_name": "Google Cloud Blog",
+      "category": "cloud",
+      "reliability": "official"
+    }
+  ]
+}
