@@ -166,6 +166,11 @@
       "title_key": "amazonauroradsqlnowsupportspostgresqltriggers",
       "first_seen": "2026-12-19"
     },
+    "14c275a7384b6cbe": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org",
+      "title_key": "amazonec2supportsorganizationsandousinallowedamis",
+      "first_seen": "2026-12-30"
+    },
     "151f22d14c300993": {
       "url": "https://www.postgresql.org/about/news/pgday-boston-2027-call-for-papers-is-open-3484",
       "title_key": "pgdayboston2027callforpapersisopen",
@@ -275,6 +280,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-training-plans-fungibility",
       "title_key": "amazonsagemakerflexibletrainingplansnowsupporttrainingandinferenceonsamecapacity",
       "first_seen": "2026-12-18"
+    },
+    "2188d424b14399a7": {
+      "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails",
+      "title_key": "runningsharedmcpmemoryforcodingagentsonkubernetesstatelessreplicasleasecoordinationandguardrails",
+      "first_seen": "2026-12-30"
     },
     "21f8014500f758da": {
       "url": "https://huggingface.co/blog/tokenizers-v1-release",
@@ -396,6 +406,16 @@
       "title_key": "trainingthenextolmowithgooglecloudtpus",
       "first_seen": "2026-12-13"
     },
+    "3374184516a6b348": {
+      "url": "https://www.postgresql.org/about/news/pgcluu-v51-has-been-released-3507",
+      "title_key": "pgcluuv51hasbeenreleased",
+      "first_seen": "2026-12-30"
+    },
+    "34179b8e02fb9f45": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes",
+      "title_key": "amazonrdsbluegreendeploymentsnowsupportchangingdatabaseencryptionwithminimaldowntime",
+      "first_seen": "2026-12-30"
+    },
     "344713ddca742d1a": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8gd-instances-europe-paris",
       "title_key": "amazonec2c8gdinstancesnowavailableineuropeparisregion",
@@ -445,6 +465,11 @@
       "url": "https://developer.nvidia.com/blog/build-your-next-ai-project-using-open-models-on-nvidia-jetson",
       "title_key": "buildyournextaiprojectusingopenmodelsonnvidiajetson",
       "first_seen": "2026-12-17"
+    },
+    "3b61346179b4d84b": {
+      "url": "https://www.postgresql.org/about/news/libredb-studio-250-released-3501",
+      "title_key": "libredbstudio250released",
+      "first_seen": "2026-12-30"
     },
     "3b891474f1ec041d": {
       "url": "https://huggingface.co/blog/training-swarms-part-2",
@@ -745,6 +770,11 @@
       "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
       "title_key": "atcoderabbitadesignerturnsideasintosoftwarewithcodex",
       "first_seen": "2026-12-16"
+    },
+    "5452e9f1c0ff0ee5": {
+      "url": "https://www.postgresql.org/about/news/pg_dbms_job-v22-released-3505",
+      "title_key": "pgdbmsjobv22released",
+      "first_seen": "2026-12-30"
     },
     "54c0130a11713aee": {
       "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
@@ -1171,6 +1201,11 @@
       "title_key": "bringingfrontieraitotheearlieststagestartupsgoogleforstartupspartnerswithantler",
       "first_seen": "2026-12-18"
     },
+    "7f617c6355c8f863": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw",
+      "title_key": "amazonconnectcustomernowletsyoudisableaftercontactworkforindividualagents",
+      "first_seen": "2026-12-30"
+    },
     "7fd7cf32bc8807ab": {
       "url": "https://azure.microsoft.com/updates?id=583435",
       "title_key": "launchedgenerallyavailablesqlclientaiskillforsdstomdsmigrationandmdstolatestmds",
@@ -1391,6 +1426,11 @@
       "title_key": "buildandquerylookerfromantigravity",
       "first_seen": "2026-12-13"
     },
+    "9436e1416a69b4a0": {
+      "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput",
+      "title_key": "kubernetesv138scalingapiserverwritethroughputbycuttingallocations",
+      "first_seen": "2026-12-30"
+    },
     "94bdbea82cc6d0d9": {
       "url": "https://blog.apnic.net/2026/12/29/three-of-the-best-post-quantum-cryptography",
       "title_key": "threeofthebestpostquantumcryptography",
@@ -1455,6 +1495,11 @@
       "url": "https://cloud.google.com/blog/products/business-intelligence/looker-governed-metrics-for-the-data-agent-in-chatgpt-work",
       "title_key": "lookerbringsgovernedbusinessmetricstothedataagentinchatgptwork",
       "first_seen": "2026-12-19"
+    },
+    "9a277e787e171c8d": {
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog",
+      "title_key": "cisaaddsfourknownexploitedvulnerabilitiestocatalog",
+      "first_seen": "2026-12-30"
     },
     "9abdf70ee6ec97c7": {
       "url": "https://www.cncf.io/blog/2026/12/24/how-to-build-your-own-dbaas",
@@ -1851,6 +1896,11 @@
       "title_key": "howteamsacrossmixibuildsoftwarewithcodex",
       "first_seen": "2026-12-16"
     },
+    "bf5ba5125c963921": {
+      "url": "https://blog.apnic.net/2026/12/30/three-of-the-best-podcasts-6",
+      "title_key": "threeofthebestpodcasts",
+      "first_seen": "2026-12-30"
+    },
     "bfb1dfb3f52ab1a9": {
       "url": "https://huggingface.co/blog/nvidia/nemotron-transcribe-arabic-prompts",
       "title_key": "arabicasrwithnvidianemotron35transcribewhythepromptlanguagematters",
@@ -2006,6 +2056,11 @@
       "title_key": "servemoreshoppersatoncescaleyourretailaiassistantwithnvidianemotron",
       "first_seen": "2026-12-13"
     },
+    "cfa353ab78cfbcc4": {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
+      "title_key": "60ofourbiggestannouncementsin2026",
+      "first_seen": "2026-12-30"
+    },
     "cfbe1da374f486a3": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-event-stream",
       "title_key": "amazonconnectcustomernowprovidesaneventstreamforagenttimeoffevents",
@@ -2050,6 +2105,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-time-off-api",
       "title_key": "amazonconnectcustomernowprovidesapistomanageagenttimeoffrequestsandbalances",
       "first_seen": "2026-12-16"
+    },
+    "d77e6601794de2bb": {
+      "url": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506",
+      "title_key": "pgbadgerv140hasbeenreleased",
+      "first_seen": "2026-12-30"
     },
     "d83a856607b58afd": {
       "url": "https://openai.com/index/market-beyond-your-means",
@@ -2160,6 +2220,11 @@
       "url": "https://www.redhat.com/en/blog/data-registry-red-hat-ai-36-efficient-data-discovery-humans-and-agents",
       "title_key": "dataregistryinredhatai36efficientdatadiscoveryforhumansandagents",
       "first_seen": "2026-12-13"
+    },
+    "e69ef195ac7c9208": {
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
+      "title_key": "thelatestainewsweannouncedindecember2026",
+      "first_seen": "2026-12-30"
     },
     "e6e9734cf959900c": {
       "url": "https://www.redhat.com/en/blog/friday-five-december-11-2026-red-hat",

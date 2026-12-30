@@ -1,0 +1,140 @@
+{
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T02:27:54.279538+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "bf5ba5125c963921",
+      "url": "https://blog.apnic.net/2026/12/30/three-of-the-best-podcasts-6",
+      "title": "Three of the best: Podcasts",
+      "summary": "In 2026, the PING podcast covered a wide range: Students taking their first steps in Internet standards, engineers working out how IP networking could work in deep space, security researchers tracking attacks on networks closer to home, and much more. Here are three episodes from the year.",
+      "published": "2026-12-29T22:45:00Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "14c275a7384b6cbe",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-allowed-ami-org",
+      "title": "Amazon EC2 supports Organizations and OUs in Allowed AMIs",
+      "summary": "Amazon EC2 now allows customers to stamp their organization path onto Amazon Machine Images (AMIs), and use that path in Allowed AMIs to allowlist AMIs from an organization or organizational units (OUs). This makes it easy to enforce AMI governance at scale through a single configuration instead of managing a list of individual account lists. Customers can turn on organization path stamping, and EC2 will add the owning account's organization path on every new AMI created in that Region. This pa…",
+      "published": "2026-12-29T19:50:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "9436e1416a69b4a0",
+      "url": "https://kubernetes.io/blog/2026/12/29/kubernetes-v1-38-api-server-write-throughput",
+      "title": "Kubernetes v1.38: Scaling API Server Write Throughput by Cutting Allocations",
+      "summary": "Whenever a large Kubernetes cluster slows down, etcd usually takes the blame. This however has not been the case for many years as Kubernetes stopped requesting multi-gigabyte unpaginated reads from etcd . Closing this gap exposed a very different bottleneck. With enough disk performance headroom, etcd is able to sustain very large clusters, while kube-apiserver hits a hard Go garbage collection wall. Updating an object in Kubernetes requires decoding, converting, merging, and encoding the whol…",
+      "published": "2026-12-29T18:30:00Z",
+      "source_id": "kubernetes-blog",
+      "source_name": "Kubernetes Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "7f617c6355c8f863",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-disable-acw",
+      "title": "Amazon Connect Customer now lets you disable after contact work for individual agents",
+      "summary": "Amazon Connect Customer now lets contact center administrators disable After Contact Work (ACW) for individual agents, so an agent moves straight to the next contact as soon as one ends and the contact center runs leaner operations. Previously, ACW applied to every contact, with no way to skip it or let agents enter it only when needed. Administrators can now also let agents manually request ACW with a configurable timeout when follow-up work is needed. For example, an agent handling routine, h…",
+      "published": "2026-12-29T18:00:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "34179b8e02fb9f45",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes",
+      "title": "Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime",
+      "summary": "Amazon Relational Database Service (Amazon RDS) Blue/Green Deployments now support encrypting the green environment with a different AWS Key Management Service (KMS) key than the blue environment. You can use this to encrypt an unencrypted database with an AWS managed key or a customer managed key, or to change an encrypted database from one KMS key to another. Previously, changing the encryption configuration of a production database meant taking a snapshot and restoring it with a different KM…",
+      "published": "2026-12-29T17:00:13Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    },
+    {
+      "id": "cfa353ab78cfbcc4",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
+      "title": "60 of our biggest announcements in 2026",
+      "summary": "Large cream 2026 over a dark grid of animated 3D colored blocks displaying Google product, hardware, and AI launch visuals",
+      "published": "2026-12-29T15:00:00Z",
+      "source_id": "google-ai-blog",
+      "source_name": "Google AI Blog",
+      "category": "ai",
+      "reliability": "official"
+    },
+    {
+      "id": "e69ef195ac7c9208",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
+      "title": "The latest AI news we announced in December 2026",
+      "summary": "Curved arc highlighting Frontier & creative models above cards for Gemini Titanium, Nano Banana 3, and Lyria 4 on light blue.",
+      "published": "2026-12-29T15:00:00Z",
+      "source_id": "google-ai-blog",
+      "source_name": "Google AI Blog",
+      "category": "ai",
+      "reliability": "official"
+    },
+    {
+      "id": "2188d424b14399a7",
+      "url": "https://www.cncf.io/blog/2026/12/29/running-shared-mcp-memory-for-coding-agents-on-kubernetes-stateless-replicas-lease-coordination-and-guardrails",
+      "title": "Running shared MCP memory for coding agents on Kubernetes: Stateless replicas, lease coordination, and guardrails",
+      "summary": "Most teams start with AI coding agents the same way: a local markdown file in the repo, or a single-container Model Context Protocol (MCP) server on a laptop. For one engineer on one repo, that’s fine....",
+      "published": "2026-12-29T12:00:00Z",
+      "source_id": "cncf-blog",
+      "source_name": "CNCF Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "3b61346179b4d84b",
+      "url": "https://www.postgresql.org/about/news/libredb-studio-250-released-3501",
+      "title": "LibreDB Studio 2.5.0 released",
+      "summary": "LibreDB Studio 2.5.0, an MIT-licensed SQL IDE that runs in the browser, is now available. It is self-hosted, and runs as a Docker image, a Helm chart or an npm package. Version 2 moved every database engine into provider packages. The PostgreSQL package is built on node-postgres. Since our last announcement, for 0.12.0 in August, these are the changes a PostgreSQL user will notice: The object tree lists views, materialized views, functions, procedures, triggers and sequences, and PostgreSQL fun…",
+      "published": "2026-12-29T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "3374184516a6b348",
+      "url": "https://www.postgresql.org/about/news/pgcluu-v51-has-been-released-3507",
+      "title": "pgCluu v5.1 has been released",
+      "summary": "Toronto, Canada - December 27, 2026 pgCluu PostgreSQL Cluster Utilization pgCluu is a Perl program used to perform a full audit of a PostgreSQL Cluster performances. It is divided in two parts, a collector used to grab statistics on the PostgreSQL server using psql and sar, a reports builder that will generate all HTML and charts output. Version 5.1 of pgCluu have been released. This version adds: New Actions page with the tuning commands built from the collected statistics: Kernel: transparent…",
+      "published": "2026-12-29T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "d77e6601794de2bb",
+      "url": "https://www.postgresql.org/about/news/pgbadger-v140-has-been-released-3506",
+      "title": "pgbadger v14.0 has been released",
+      "summary": "Toronto, Canada - December 26, 2026 pgBadger pgBadger is a PostgreSQL performance analyzer, built for speed with fully detailed reports based on your PostgreSQL log files. pgBadger 14.0 was released today. This is a major release that adds new features, improves speed and memory usage, and fixes issues reported by users since last release. Main new features: pgAudit support : audited statements per class, user, database, host and application, most accessed objects, last role and schema changes…",
+      "published": "2026-12-29T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "5452e9f1c0ff0ee5",
+      "url": "https://www.postgresql.org/about/news/pg_dbms_job-v22-released-3505",
+      "title": "pg_dbms_job v2.2 released",
+      "summary": "Antananarivo, Madagascar - December 24, 2026 PostgreSQL DBMS_JOB compatibility extension pg_dbms_job is a new PostgreSQL extension to create, manage and use Oracle-style DBMS_JOB scheduled job. The use and behavior is just like with the DBMS_JOB Oracle package. Release v2.2 is a security release, all users of version 2.x must upgrade. The library must be updated and PostgreSQL restarted. Execute the jobs with the identity of their owner in a way that can not be reverted by the code of the job.…",
+      "published": "2026-12-29T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    }
+  ]
+}
