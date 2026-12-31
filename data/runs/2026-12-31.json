@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T02:11:53.053319+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "4cfa3a6c16051f5b",
+      "url": "https://blog.apnic.net/2026/12/31/three-of-the-best-new-authors",
+      "title": "Three of the best: New authors",
+      "summary": "Every year brings new voices to the APNIC Blog. These three posts were the first their authors published with us, and each one takes a familiar question somewhere unexpected.",
+      "published": "2026-12-30T22:45:00Z",
+      "source_id": "apnic-blog",
+      "source_name": "APNIC Blog",
+      "category": "network",
+      "reliability": "official"
+    },
+    {
+      "id": "839b0620ebb16323",
+      "url": "https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub",
+      "title": "Pull once, serve every replica: faster vLLM model loading with MatrixHub",
+      "summary": "When a vLLM cluster scales out, every new GPU node downloads the same model from the public Hugging Face Hub. It is one of the most common startup bottlenecks in self-hosted inference: the weights of a...",
+      "published": "2026-12-30T21:45:28Z",
+      "source_id": "cncf-blog",
+      "source_name": "CNCF Blog",
+      "category": "infrastructure",
+      "reliability": "official"
+    },
+    {
+      "id": "7a6fc91346725b66",
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "title": "CISA Adds Eight Known Exploited Vulnerabilities to Catalog",
+      "summary": "CISA has added eight new vulnerabilities to its Known Exploited Vulnerabilities (KEV) Catalog , based on evidence of active exploitation. CVE-2026-13403 Trellix HX Console Server-Side Request Forgery Vulnerability CVE-2026-94182 PaperCut NG/MF Weak Authentication Vulnerability CVE-2026-107101 Trellix HX Console Authentication Bypass by Spoofing Vulnerability CVE-2026-107105 Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability CVE-2026-149566 Broadcom VMware…",
+      "published": "2026-12-30T12:00:00Z",
+      "source_id": "cisa-advisories",
+      "source_name": "CISA Cybersecurity Advisories",
+      "category": "security",
+      "reliability": "official"
+    },
+    {
+      "id": "f1f38e8e7477751a",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal",
+      "title": "Amazon WorkSpaces now supports Identity and Access Management (IAM) roles for WorkSpaces Personal",
+      "summary": "Amazon WorkSpaces Personal now supports AWS Identity and Access Management (IAM) roles, so a WorkSpace, or every WorkSpace in a directory, can access AWS services without long-term access keys stored on the desktop. Previously, reaching services such as Amazon S3 or Amazon CloudWatch meant creating IAM users and distributing access keys to each desktop. With IAM roles, applications, scripts, and the AWS Command Line Interface (CLI) and software development kits (SDKs) use temporary credentials…",
+      "published": "2026-12-29T17:10:00Z",
+      "source_id": "aws-whats-new",
+      "source_name": "AWS What's New",
+      "category": "cloud",
+      "reliability": "official"
+    }
+  ]
+}

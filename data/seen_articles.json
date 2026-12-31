@@ -661,6 +661,11 @@
       "title_key": "querygooglemapsplatformgeospatialanalyticsinbigquerywithaiagentsandskills",
       "first_seen": "2026-12-16"
     },
+    "4cfa3a6c16051f5b": {
+      "url": "https://blog.apnic.net/2026/12/31/three-of-the-best-new-authors",
+      "title_key": "threeofthebestnewauthors",
+      "first_seen": "2026-12-31"
+    },
     "4d5e4d9f8745bd23": {
       "url": "https://www.publickey1.jp/blog/26/amazon_aurora_dsql.html",
       "title_key": "amazonauroradsqlナノ秒単位で時刻指定できるポイントインタイムリカバリが利用可能に",
@@ -1136,6 +1141,11 @@
       "title_key": "trythenewgooglefinanceapponiosforrealtimemarketdataandinstantinsights",
       "first_seen": "2026-12-18"
     },
+    "7a6fc91346725b66": {
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog",
+      "title_key": "cisaaddseightknownexploitedvulnerabilitiestocatalog",
+      "first_seen": "2026-12-31"
+    },
     "7acc0a05baa02095": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks",
       "title_key": "awswafnowdetectsagenticoffensiveframeworkinfrastructure",
@@ -1230,6 +1240,11 @@
       "url": "https://blog.cloudflare.com/global-rate-limiting",
       "title_key": "introducingglobalratelimiting",
       "first_seen": "2026-12-22"
+    },
+    "839b0620ebb16323": {
+      "url": "https://www.cncf.io/blog/2026/12/30/pull-once-serve-every-replica-faster-vllm-model-loading-with-matrixhub",
+      "title_key": "pullonceserveeveryreplicafastervllmmodelloadingwithmatrixhub",
+      "first_seen": "2026-12-31"
     },
     "83d4954c95159058": {
       "url": "https://blog.apnic.net/2026/12/24/dnssec-with-ecdsa-p-384",
@@ -2325,6 +2340,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-three-active-multi-region-cluster-peering",
       "title_key": "amazonauroradsqlnowsupportsthreeactivemultiregionclusterpeering",
       "first_seen": "2026-12-19"
+    },
+    "f1f38e8e7477751a": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-iam-roles-personal",
+      "title_key": "amazonworkspacesnowsupportsidentityandaccessmanagementiamrolesforworkspacespersonal",
+      "first_seen": "2026-12-31"
     },
     "f213a10a4fc726a7": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-adds-vdm-healthpage",
