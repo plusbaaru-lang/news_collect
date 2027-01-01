@@ -1271,6 +1271,11 @@
       "title_key": "cutdiffusionmodellatencyonrtxgpuswithtorchtensorrtrtx",
       "first_seen": "2026-12-18"
     },
+    "84d4f29b461bac11": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-proficiency-0-to-10",
+      "title_key": "amazonconnectcustomernowsupportsproficiencylevelsfrom0to10",
+      "first_seen": "2027-01-01"
+    },
     "85a6d93624001d0d": {
       "url": "https://www.cncf.io/blog/2026/12/11/how-to-trace-multi-stage-ai-agent-workflows-with-opentelemetry",
       "title_key": "howtotracemultistageaiagentworkflowswithopentelemetry",
@@ -1460,6 +1465,11 @@
       "url": "https://blog.cloudflare.com/pq-your-domain",
       "title_key": "aheadofthedeadlinehowcloudflareisupgradingyourdomainscryptography",
       "first_seen": "2026-12-13"
+    },
+    "96d2bf0f8692ad9a": {
+      "url": "https://kubernetes.io/blog/2026/12/31/kubernetes-v1-38-kubectl-drain-node-conditions",
+      "title_key": "kubernetesv138reportingnodedrainprogress",
+      "first_seen": "2027-01-01"
     },
     "974099df6c5107d7": {
       "url": "https://www.cncf.io/blog/2026/12/23/remediating-cves-across-the-stack",
@@ -1901,6 +1911,11 @@
       "title_key": "anupdateonopenaisapproachtosafetycases",
       "first_seen": "2026-12-23"
     },
+    "bd9980bea6647d2d": {
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "title_key": "agenticresourcediscovery10andbanyanconnectingagentstotheworldsopendata",
+      "first_seen": "2027-01-01"
+    },
     "bdea876a6fae58f6": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-rust-driver-wrapper-ga",
       "title_key": "awsadvancedrustdriverwrapperisgenerallyavailable",
@@ -1930,6 +1945,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes",
       "title_key": "amazonsqsnowsupportsupto100messageattributes",
       "first_seen": "2026-12-22"
+    },
+    "c0218c2005577d25": {
+      "url": "https://www.cisa.gov/news-events/alerts/2026/12/31/cisa-adds-one-known-exploited-vulnerability-catalog",
+      "title_key": "cisaaddsoneknownexploitedvulnerabilitytocatalog",
+      "first_seen": "2027-01-01"
     },
     "c1c09e17dad0a934": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/aws-marketplace-colombia-tax-collection",
@@ -1965,6 +1985,11 @@
       "url": "https://openai.com/index/introducing-gpt-6-3-astra",
       "title_key": "introducinggpt63astra",
       "first_seen": "2026-12-13"
+    },
+    "c68bc10a0a3a8ca3": {
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/kimi-k3-2-flash-available-amazon-bedrock",
+      "title_key": "kimik32flashnowavailableonamazonbedrock",
+      "first_seen": "2027-01-01"
     },
     "c6a2fac2f5385abd": {
       "url": "https://www.jpcert.or.jp/at/2026/at260040.html",
