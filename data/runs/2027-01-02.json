@@ -1,0 +1,63 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T02:26:40.770770+00:00",
+  "sources_total": 20,
+  "source_errors": [],
+  "candidates": [
+    {
+      "id": "bd4209592b37f305",
+      "url": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509",
+      "title": "pg_statement_rollback v1.7 has been released",
+      "summary": "Toronto, Canada - December 29th, 2026 Server side rollback at statement level for PostgreSQL pg_statement_rollback is a PostgreSQL extension to add server side transaction with rollback at statement level like in Oracle or DB2. Release v1.7 of pg_statement_rollback has been released. All users should upgrade : it fixes server crashes that can be triggered by any user, without any privilege, and cases where the changes done by successful statements were silently lost. Server crash The backend co…",
+      "published": "2027-01-01T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "d1d34aa880244af7",
+      "url": "https://www.postgresql.org/about/news/branchkit-open-source-database-branching-for-your-local-postgresql-3508",
+      "title": "Branchkit: open source database branching for your local PostgreSQL",
+      "summary": "Branchkit is free, open source database branching for your local PostgreSQL. It's a new command-line tool that clones your dev database per git branch or worktree, data included, so you and your AI agents can change, diff and merge data back without breaking each other's work. Git gives every branch its own code, but on most computers all those branches still share one dev database. A git worktree has its own files, but it uses that same database too. So when you run a migration on one branch,…",
+      "published": "2027-01-01T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "43d61116304db064",
+      "url": "https://www.postgresql.org/about/news/credcheck-v61-has-been-released-3511",
+      "title": "credcheck v6.1 has been released",
+      "summary": "Antananarivo, Madagascar - December 31, 2026 PostgreSQL credcheck extension The credcheck PostgreSQL extension provides general credential checks, which are evaluated during user creation, during password change and user renaming. By using this extension, you can define a set of rules to: define the characters a username or password is composed of reject easily cracked passwords and reuse of old passwords define a password expiration policy define the number of authentication failures allowed b…",
+      "published": "2027-01-01T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "e7d484a577a26ead",
+      "url": "https://www.postgresql.org/about/news/pg_ebr-v10-has-been-released-3510",
+      "title": "pg_ebr v1.0 has been released",
+      "summary": "Toronto, Canada - December 31, 2026 PostgreSQL Edition-Based Redefinition extension pg_ebr brings Oracle Edition-Based Redefinition (EBR) to PostgreSQL. Several versions of the views, functions, procedures, types and triggers of an application live side by side in one database, and each session chooses its edition . A new release is installed next to the running one, both work at the same time on the same tables, and sessions move over when they are ready. pg_ebr v1.0.0 has been released, this…",
+      "published": "2027-01-01T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    },
+    {
+      "id": "39c716aef81f6185",
+      "url": "https://www.postgresql.org/about/news/dbblue-phase-1-released-a-postgresql-based-database-server-for-business-applications-3504",
+      "title": "DBblue Phase 1 Released - A PostgreSQL-Based Database Server for Business Applications",
+      "summary": "Cybrosys Technologies announces the first release of DBblue , a database server built on PostgreSQL 19 for business applications such as Odoo. The Phase 1 release (package version 19.0) introduces 20 features designed to automate tasks that database administrators typically perform manually, including hardware-based configuration tuning, backup scheduling, standby management, index recommendations, and caching frequently accessed tables. DBblue retains PostgreSQL's SQL, wire protocol, drivers,…",
+      "published": "2027-01-01T00:00:00Z",
+      "source_id": "postgresql-news",
+      "source_name": "PostgreSQL News",
+      "category": "database",
+      "reliability": "official"
+    }
+  ]
+}

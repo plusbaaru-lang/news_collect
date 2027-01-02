@@ -466,6 +466,11 @@
       "title_key": "buildyournextaiprojectusingopenmodelsonnvidiajetson",
       "first_seen": "2026-12-17"
     },
+    "39c716aef81f6185": {
+      "url": "https://www.postgresql.org/about/news/dbblue-phase-1-released-a-postgresql-based-database-server-for-business-applications-3504",
+      "title_key": "dbbluephase1releasedapostgresqlbaseddatabaseserverforbusinessapplications",
+      "first_seen": "2027-01-02"
+    },
     "3b61346179b4d84b": {
       "url": "https://www.postgresql.org/about/news/libredb-studio-250-released-3501",
       "title_key": "libredbstudio250released",
@@ -530,6 +535,11 @@
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-sign-in-vpc-govcloud-us",
       "title_key": "awssigninnowsupportsinterfacevpcendpointsinawsgovcloudusregions",
       "first_seen": "2026-12-13"
+    },
+    "43d61116304db064": {
+      "url": "https://www.postgresql.org/about/news/credcheck-v61-has-been-released-3511",
+      "title_key": "credcheckv61hasbeenreleased",
+      "first_seen": "2027-01-02"
     },
     "43d9ac88f64477e7": {
       "url": "https://www.cisa.gov/news-events/ics-advisories/icsa-26-351-07",
@@ -1911,6 +1921,11 @@
       "title_key": "anupdateonopenaisapproachtosafetycases",
       "first_seen": "2026-12-23"
     },
+    "bd4209592b37f305": {
+      "url": "https://www.postgresql.org/about/news/pg_statement_rollback-v17-has-been-released-3509",
+      "title_key": "pgstatementrollbackv17hasbeenreleased",
+      "first_seen": "2027-01-02"
+    },
     "bd9980bea6647d2d": {
       "url": "https://huggingface.co/blog/agentic-resource-discovery",
       "title_key": "agenticresourcediscovery10andbanyanconnectingagentstotheworldsopendata",
@@ -2111,6 +2126,11 @@
       "title_key": "servingtrillionsoftokensaweekbuildingdeployingandmanagingadistributedinferenceplatformwithredhatai",
       "first_seen": "2026-12-23"
     },
+    "d1d34aa880244af7": {
+      "url": "https://www.postgresql.org/about/news/branchkit-open-source-database-branching-for-your-local-postgresql-3508",
+      "title_key": "branchkitopensourcedatabasebranchingforyourlocalpostgresql",
+      "first_seen": "2027-01-02"
+    },
     "d238e61d1eb365f7": {
       "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server",
       "title_key": "amazonrdscustomnowsupportsthelatestcumulativeupdateandgdrupdatesformicrosoftsqlserver",
@@ -2270,6 +2290,11 @@
       "url": "https://www.redhat.com/en/blog/friday-five-december-11-2026-red-hat",
       "title_key": "fridayfivedecember112026redhat",
       "first_seen": "2026-12-13"
+    },
+    "e7d484a577a26ead": {
+      "url": "https://www.postgresql.org/about/news/pg_ebr-v10-has-been-released-3510",
+      "title_key": "pgebrv10hasbeenreleased",
+      "first_seen": "2027-01-02"
     },
     "e81222d1930030d5": {
       "url": "https://openai.com/business/customer-stories/mozilla-firefox-security",
